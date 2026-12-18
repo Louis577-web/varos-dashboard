@@ -1,0 +1,5 @@
+# Données brutes RATP Dev : confidentielles, jamais versionnées
+data/raw/*
+!data/raw/README.md
+__pycache__/
+.DS_Store

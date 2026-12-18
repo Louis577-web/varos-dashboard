@@ -1,0 +1,151 @@
+code,nom,ligne,mode,ordre,terminus,x,y
+ST5-01,Salmia 2,BW1,Busway,1,True,2735,1292
+ST5-02,Sbata,BW1,Busway,2,False,2685,1253
+ST5-03,Stade Tessema,BW1,Busway,3,False,2638,1216
+ST5-04,Al Joulane,BW1,Busway,4,False,2582,1177
+ST5-05,Lahrizi,BW1,Busway,5,False,2507,1207
+ST5-06,Jardin Sunday,BW1,Busway,6,False,2429,1241
+ST5-07,Amgala,BW1,Busway,7,False,2372,1219
+ST5-08,Al Qods,BW1,Busway,8,False,2331,1152
+ST5-09,Sefrou,BW1,Busway,9,False,2253,1157
+ST5-10,Taza,BW1,Busway,10,False,2145,1197
+ST5-11,Al Inara,BW1,Busway,11,False,2037,1237
+ST5-12,Oulad Haddou,BW1,Busway,12,False,1929,1276
+ST5-13,Hay Chrifa,BW1,Busway,13,False,1821,1316
+ST5-14,Taddart,BW1,Busway,14,False,1713,1356
+ST5-15,Azzohour,BW1,Busway,15,False,1634,1362
+ST5-16,Californie,BW1,Busway,16,False,1569,1332
+ST5-17,Casa Nearshore,BW1,Busway,17,False,1505,1303
+ST5-18,Al Moustakbal,BW1,Busway,18,False,1440,1273
+ST5-19,Sidi Maarouf,BW1,Busway,19,False,1375,1244
+ST5-20,Omar Al Khayam,BW1,Busway,20,True,1257,1190
+ST6-01,Oulmes,BW2,Busway,1,True,1535,758
+ST6-02,Yaacoub Al Mansour,BW2,Busway,2,False,1492,783
+ST6-03,C.i.l.,BW2,Busway,3,False,1444,811
+ST6-04,Aéropostale,BW2,Busway,4,False,1400,837
+ST6-05,Les Musées,BW2,Busway,5,False,1341,872
+ST6-06,Oued Oum Rabia,BW2,Busway,6,False,1274,912
+ST6-07,Oued Laou,BW2,Busway,7,False,1208,951
+ST6-08,Oued Beht,BW2,Busway,8,False,1142,990
+ST6-09,Moulouya,BW2,Busway,9,False,1075,1029
+ST6-10,Haj Fateh,BW2,Busway,10,False,1009,1068
+ST6-11,Essafa,BW2,Busway,11,False,943,1107
+ST6-12,Moulay Thami,BW2,Busway,12,False,876,1147
+ST6-13,Abouab Oulfa,BW2,Busway,13,False,810,1186
+ST6-14,La Rocade,BW2,Busway,14,False,744,1225
+ST6-15,La Perception,BW2,Busway,15,False,677,1264
+ST6-16,Les Jardins D Errahma,BW2,Busway,16,False,611,1303
+ST6-17,Errahma,BW2,Busway,17,False,545,1342
+ST6-18,Oued Sbou,BW2,Busway,18,False,478,1382
+ST6-19,Les Écoles,BW2,Busway,19,False,412,1421
+ST6-20,Ouled Ahmed,BW2,Busway,20,False,346,1460
+ST6-21,La Ferme,BW2,Busway,21,False,279,1499
+ST6-22,Ouled Azzouz,BW2,Busway,22,True,211,1540
+ST1-11,Sidi Moumen,T1,Tramway,11,True,3392,602
+ST1-12,Ennasim,T1,Tramway,12,False,3340,620
+ST1-13,Mohamed Zefzaf,T1,Tramway,13,False,3261,647
+ST1-14,Centre de Maintenance,T1,Tramway,14,False,3183,675
+ST1-15,Hopital Sidi Moumen,T1,Tramway,15,False,3105,702
+ST1-16,Attacharouk,T1,Tramway,16,False,3026,730
+ST1-17,Okba Ibn Nafii,T1,Tramway,17,False,2925,745
+ST1-18,Forces Auxiliaires,T1,Tramway,18,False,2796,705
+ST1-19,Hay Raja,T1,Tramway,19,False,2668,669
+ST1-20,Ibn Tachefine,T1,Tramway,20,False,2554,637
+ST1-21,Hay Mohammadi,T1,Tramway,21,False,2504,579
+ST1-22,Achouhada,T1,Tramway,22,False,2486,508
+ST1-23,Ali Yaata,T1,Tramway,23,False,2465,438
+ST1-24,Grande Ceinture,T1,Tramway,24,False,2426,427
+ST1-25,Les Anciens Abattoirs,T1,Tramway,25,False,2360,427
+ST1-26,Bahmad,T1,Tramway,26,False,2293,427
+ST1-27,Casa Voyageurs,T1,Tramway,27,False,2216,427
+ST1-28,Place al Yassir,T1,Tramway,28,False,2149,427
+ST1-29,La Resistance,T1,Tramway,29,False,2095,427
+ST1-30,Mohamed Diouri,T1,Tramway,30,False,2031,429
+ST1-31,Marché Central,T1,Tramway,31,False,1962,427
+ST1-32,Place des Nations Unies,T1,Tramway,32,False,1894,433
+ST1-33,Place Mohammed V,T1,Tramway,33,False,1867,514
+ST1-34,Avenue Hassan II,T1,Tramway,34,False,1851,582
+ST1-35,Les Hôpitaux,T1,Tramway,35,False,1835,651
+ST1-36,Facultés de Médecine,T1,Tramway,36,False,1819,719
+ST1-37,Abdelmoumen,T1,Tramway,37,False,1807,768
+ST1-38,Bachkou,T1,Tramway,38,False,1785,863
+ST1-39,Mekka,T1,Tramway,39,False,1768,936
+ST1-40,Gare de L'Oasis,T1,Tramway,40,False,1749,1012
+ST1-41,Panoramique,T1,Tramway,41,False,1729,1099
+ST1-42,Technopark,T1,Tramway,42,False,1673,1170
+ST1-43,Zénith,T1,Tramway,43,False,1588,1170
+ST1-44,Gare Casa Sud,T1,Tramway,44,False,1508,1170
+ST1-45,Facultés,T1,Tramway,45,False,1389,1170
+ST1-46,Laymoune,T1,Tramway,46,False,1325,1196
+ST1-47,Lissasfa,T1,Tramway,47,True,1237,1297
+ST2-11,Aïn Diab Plage,T2,Tramway,11,True,1207,512
+ST2-12,Littoral,T2,Tramway,12,False,1235,559
+ST2-13,Hay Hassani,T2,Tramway,13,False,1270,619
+ST2-14,Sidi Abderrahman,T2,Tramway,14,False,1306,679
+ST2-15,Cite de L'Air,T2,Tramway,15,False,1341,739
+ST2-16,Abdellah Ben Cherif,T2,Tramway,16,False,1373,794
+ST2-17,Place Financière,T2,Tramway,17,False,1432,891
+ST2-18,Anfa Park,T2,Tramway,18,False,1480,887
+ST2-19,Anfa Clubs,T2,Tramway,19,False,1534,855
+ST2-20,Beauséjour,T2,Tramway,20,False,1588,823
+ST2-21,Ghandi,T2,Tramway,21,False,1642,791
+ST2-22,Riviera,T2,Tramway,22,False,1694,775
+ST2-23,Derb Ghalef,T2,Tramway,23,False,1747,798
+ST2-24,Anoual,T2,Tramway,24,False,1824,832
+ST2-25,Hermitage,T2,Tramway,25,False,1889,860
+ST2-26,2 Mars,T2,Tramway,26,False,2004,910
+ST2-27,El Fida,T2,Tramway,27,False,2067,930
+ST2-28,Place Sraghna,T2,Tramway,28,False,2124,893
+ST2-29,Derb Sultan,T2,Tramway,29,False,2224,827
+ST2-30,Hay el Farah,T2,Tramway,30,False,2281,789
+ST2-31,Derb Milan,T2,Tramway,31,False,2337,752
+ST2-33,Hay Adil,T2,Tramway,33,False,2473,660
+ST2-34,Mdakra,T2,Tramway,34,False,2561,597
+ST2-35,Qayssariat Hay Mohammadi,T2,Tramway,35,False,2546,530
+ST2-36,Carrières Centrales,T2,Tramway,36,False,2535,464
+ST2-37,Dar Laman,T2,Tramway,37,False,2606,427
+ST2-38,Al Wifaq,T2,Tramway,38,False,2700,391
+ST2-39,Al Amane,T2,Tramway,39,False,2795,356
+ST2-40,Préfecture Aïn Sebaâ,T2,Tramway,40,False,2889,320
+ST2-41,Gare d'Aïn Sebaâ,T2,Tramway,41,False,2987,283
+ST2-42,Abi Der el Ghafari,T2,Tramway,42,False,3079,249
+ST2-43,Sidi Bernoussi,T2,Tramway,43,True,3152,222
+ST3-01,Casa Port,T3,Tramway,1,True,1964,334
+ST3-02,Mohammed Smiha,T3,Tramway,2,False,1989,394
+ST3-03,Place de la Victoire,T3,Tramway,3,False,2067,570
+ST3-04,Mohammed Zerktouni,T3,Tramway,4,False,2096,637
+ST3-05,Habous,T3,Tramway,5,False,2131,715
+ST3-06,Garage Allal,T3,Tramway,6,False,2162,788
+ST3-07,Derb Tolba,T3,Tramway,7,False,2201,876
+ST3-08,Derb Chorfa,T3,Tramway,8,False,2221,922
+ST3-09,Abou Chouaïb Doukkali,T3,Tramway,9,False,2240,966
+ST3-10,Afriquia,T3,Tramway,10,False,2259,1009
+ST3-11,Dar Attouzani,T3,Tramway,11,False,2278,1053
+ST3-12,Bd Mohammed VI,T3,Tramway,12,False,2291,1086
+ST3-13,6 Novembre,T3,Tramway,13,False,2363,1100
+ST3-14,Abdessalam Ennaciri,T3,Tramway,14,False,2459,1054
+ST3-15,Jardin Alesco,T3,Tramway,15,False,2557,1008
+ST3-16,Hay Lalla Meriem,T3,Tramway,16,False,2652,962
+ST3-17,Idriss El Allam,T3,Tramway,17,False,2718,973
+ST3-18,Abdelkader Essahraoui,T3,Tramway,18,False,2750,1020
+ST3-19,10 Mars,T3,Tramway,19,False,2786,1072
+ST3-20,Hay Al Wahda,T3,Tramway,20,True,2823,1126
+ST4-01,Parc de la Ligue Arabe,T4,Tramway,1,True,1786,540
+ST4-02,Mers Sultan,T4,Tramway,2,False,1909,539
+ST4-03,Jaber Ibn Hayane,T4,Tramway,3,False,2086,539
+ST4-04,La Gironde,T4,Tramway,4,False,2167,543
+ST4-05,Ifni,T4,Tramway,5,False,2218,583
+ST4-06,Ain Borja,T4,Tramway,6,False,2263,627
+ST4-07,Gare Oulad Ziane,T4,Tramway,7,False,2304,667
+ST4-08,Hay Tissir,T4,Tramway,8,False,2349,714
+ST4-09,Chtaiba,T4,Tramway,9,False,2437,798
+ST4-10,Boulevard du Nil,T4,Tramway,10,False,2537,830
+ST4-11,Hay Assalama,T4,Tramway,11,False,2609,821
+ST4-12,Mohammed Bouziane,T4,Tramway,12,False,2646,876
+ST4-13,Idriss El Harti,T4,Tramway,13,False,2715,914
+ST4-14,Hay El Falah,T4,Tramway,14,False,2773,880
+ST4-15,Faculté Ben M'sik,T4,Tramway,15,False,2830,846
+ST4-16,Mohammed Jaudar,T4,Tramway,16,False,2883,817
+ST4-17,Moulay Rachid,T4,Tramway,17,False,2945,782
+ST4-18,Zone Industrielle,T4,Tramway,18,False,3053,806
+ST4-19,Mohammed Erradi,T4,Tramway,19,True,3142,833

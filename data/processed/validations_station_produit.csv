@@ -1,0 +1,871 @@
+code,famille,n
+ST1-11,Abonnement,22963
+ST1-11,Carte rechargeable,20728
+ST1-11,Ticket unitaire,18285
+ST1-11,Titre exploitation / partenaire,215
+ST1-11,Étudiant,14139
+ST1-12,Abonnement,9766
+ST1-12,Carte rechargeable,8512
+ST1-12,Ticket unitaire,5410
+ST1-12,Titre exploitation / partenaire,138
+ST1-12,Étudiant,4030
+ST1-13,Abonnement,1028
+ST1-13,Carte rechargeable,653
+ST1-13,Ticket unitaire,458
+ST1-13,Titre exploitation / partenaire,21
+ST1-13,Étudiant,688
+ST1-14,Abonnement,3728
+ST1-14,Carte rechargeable,2841
+ST1-14,Ticket unitaire,2142
+ST1-14,Titre exploitation / partenaire,163
+ST1-14,Étudiant,2913
+ST1-15,Abonnement,9371
+ST1-15,Autre,1
+ST1-15,Carte rechargeable,7329
+ST1-15,Préjudice (régularisation),5
+ST1-15,Ticket unitaire,6131
+ST1-15,Titre exploitation / partenaire,285
+ST1-15,Étudiant,5785
+ST1-16,Abonnement,10862
+ST1-16,Carte rechargeable,8391
+ST1-16,Ticket unitaire,6830
+ST1-16,Titre exploitation / partenaire,83
+ST1-16,Étudiant,6490
+ST1-17,Abonnement,16437
+ST1-17,Carte rechargeable,13913
+ST1-17,Ticket unitaire,11457
+ST1-17,Titre exploitation / partenaire,181
+ST1-17,Étudiant,19010
+ST1-18,Abonnement,7803
+ST1-18,Carte rechargeable,6742
+ST1-18,Ticket unitaire,5372
+ST1-18,Titre exploitation / partenaire,63
+ST1-18,Étudiant,5042
+ST1-19,Abonnement,13506
+ST1-19,Carte rechargeable,11306
+ST1-19,Ticket unitaire,9707
+ST1-19,Titre exploitation / partenaire,71
+ST1-19,Étudiant,8235
+ST1-20,Abonnement,33865
+ST1-20,Carte rechargeable,35433
+ST1-20,Préjudice (régularisation),3
+ST1-20,Ticket unitaire,30354
+ST1-20,Titre exploitation / partenaire,292
+ST1-20,Étudiant,24591
+ST1-21,Abonnement,7011
+ST1-21,Carte rechargeable,4510
+ST1-21,Ticket unitaire,3516
+ST1-21,Titre exploitation / partenaire,44
+ST1-21,Étudiant,4346
+ST1-22,Abonnement,3294
+ST1-22,Carte rechargeable,2320
+ST1-22,Ticket unitaire,1789
+ST1-22,Titre exploitation / partenaire,46
+ST1-22,Étudiant,2531
+ST1-23,Abonnement,12380
+ST1-23,Carte rechargeable,8668
+ST1-23,Ticket unitaire,5179
+ST1-23,Titre exploitation / partenaire,59
+ST1-23,Étudiant,7180
+ST1-24,Abonnement,3905
+ST1-24,Autre,1
+ST1-24,Carte rechargeable,3158
+ST1-24,Ticket unitaire,2220
+ST1-24,Titre exploitation / partenaire,12
+ST1-24,Étudiant,5083
+ST1-25,Abonnement,2455
+ST1-25,Carte rechargeable,1869
+ST1-25,Ticket unitaire,945
+ST1-25,Titre exploitation / partenaire,10
+ST1-25,Étudiant,1062
+ST1-26,Abonnement,9675
+ST1-26,Carte rechargeable,7217
+ST1-26,Préjudice (régularisation),1
+ST1-26,Ticket unitaire,4429
+ST1-26,Titre exploitation / partenaire,43
+ST1-26,Étudiant,4763
+ST1-27,Abonnement,13682
+ST1-27,Autre,1
+ST1-27,Carte rechargeable,13706
+ST1-27,Préjudice (régularisation),12
+ST1-27,Ticket unitaire,15545
+ST1-27,Titre exploitation / partenaire,83
+ST1-27,Étudiant,8782
+ST1-28,Abonnement,11554
+ST1-28,Carte rechargeable,8388
+ST1-28,Ticket unitaire,5604
+ST1-28,Titre exploitation / partenaire,37
+ST1-28,Étudiant,3341
+ST1-29,Abonnement,12903
+ST1-29,Carte rechargeable,7665
+ST1-29,Préjudice (régularisation),3
+ST1-29,Ticket unitaire,5183
+ST1-29,Titre exploitation / partenaire,48
+ST1-29,Étudiant,6221
+ST1-30,Abonnement,19837
+ST1-30,Carte rechargeable,16003
+ST1-30,Préjudice (régularisation),5
+ST1-30,Ticket unitaire,11392
+ST1-30,Titre exploitation / partenaire,73
+ST1-30,Étudiant,9909
+ST1-31,Abonnement,12384
+ST1-31,Carte rechargeable,10355
+ST1-31,Préjudice (régularisation),1
+ST1-31,Ticket unitaire,7796
+ST1-31,Titre exploitation / partenaire,39
+ST1-31,Étudiant,4746
+ST1-32,Abonnement,34224
+ST1-32,Autre,1
+ST1-32,Carte rechargeable,33994
+ST1-32,Open Payment (carte bancaire),31
+ST1-32,Préjudice (régularisation),28
+ST1-32,Ticket unitaire,35015
+ST1-32,Titre exploitation / partenaire,118
+ST1-32,Étudiant,21043
+ST1-33,Abonnement,20955
+ST1-33,Autre,1
+ST1-33,Carte rechargeable,19318
+ST1-33,Préjudice (régularisation),5
+ST1-33,Ticket unitaire,19638
+ST1-33,Titre exploitation / partenaire,50
+ST1-33,Étudiant,15888
+ST1-34,Abonnement,22026
+ST1-34,Carte rechargeable,18300
+ST1-34,Open Payment (carte bancaire),25
+ST1-34,Préjudice (régularisation),14
+ST1-34,Ticket unitaire,13034
+ST1-34,Titre exploitation / partenaire,42
+ST1-34,Étudiant,11604
+ST1-35,Abonnement,19868
+ST1-35,Autre,2
+ST1-35,Carte rechargeable,17228
+ST1-35,Open Payment (carte bancaire),2
+ST1-35,Préjudice (régularisation),5
+ST1-35,Ticket unitaire,13873
+ST1-35,Titre exploitation / partenaire,17
+ST1-35,Étudiant,8005
+ST1-36,Abonnement,9895
+ST1-36,Carte rechargeable,9548
+ST1-36,Préjudice (régularisation),12
+ST1-36,Ticket unitaire,8818
+ST1-36,Titre exploitation / partenaire,14
+ST1-36,Étudiant,10667
+ST1-37,Abonnement,43171
+ST1-37,Autre,4
+ST1-37,Carte rechargeable,45812
+ST1-37,Préjudice (régularisation),32
+ST1-37,Ticket unitaire,45998
+ST1-37,Titre exploitation / partenaire,115
+ST1-37,Étudiant,35834
+ST1-38,Abonnement,5428
+ST1-38,Carte rechargeable,5563
+ST1-38,Préjudice (régularisation),6
+ST1-38,Ticket unitaire,4798
+ST1-38,Titre exploitation / partenaire,19
+ST1-38,Étudiant,3048
+ST1-39,Abonnement,1157
+ST1-39,Carte rechargeable,902
+ST1-39,Ticket unitaire,846
+ST1-39,Titre exploitation / partenaire,22
+ST1-39,Étudiant,293
+ST1-40,Abonnement,11068
+ST1-40,Carte rechargeable,12841
+ST1-40,Préjudice (régularisation),9
+ST1-40,Ticket unitaire,11259
+ST1-40,Titre exploitation / partenaire,117
+ST1-40,Étudiant,6821
+ST1-41,Abonnement,4247
+ST1-41,Carte rechargeable,4899
+ST1-41,Préjudice (régularisation),8
+ST1-41,Ticket unitaire,3328
+ST1-41,Titre exploitation / partenaire,44
+ST1-41,Étudiant,1334
+ST1-42,Abonnement,6422
+ST1-42,Autre,1
+ST1-42,Carte rechargeable,8250
+ST1-42,Préjudice (régularisation),4
+ST1-42,Ticket unitaire,8240
+ST1-42,Titre exploitation / partenaire,31
+ST1-42,Étudiant,8724
+ST1-43,Abonnement,11892
+ST1-43,Autre,1
+ST1-43,Carte rechargeable,13996
+ST1-43,Open Payment (carte bancaire),6
+ST1-43,Préjudice (régularisation),8
+ST1-43,Ticket unitaire,9163
+ST1-43,Titre exploitation / partenaire,15
+ST1-43,Étudiant,2963
+ST1-44,Abonnement,1188
+ST1-44,Carte rechargeable,2734
+ST1-44,Ticket unitaire,4132
+ST1-44,Titre exploitation / partenaire,23
+ST1-44,Étudiant,11455
+ST1-45,Abonnement,2150
+ST1-45,Carte rechargeable,7954
+ST1-45,Ticket unitaire,10266
+ST1-45,Titre exploitation / partenaire,40
+ST1-45,Étudiant,37118
+ST1-46,Abonnement,11384
+ST1-46,Carte rechargeable,19356
+ST1-46,Préjudice (régularisation),3
+ST1-46,Ticket unitaire,15653
+ST1-46,Titre exploitation / partenaire,21
+ST1-46,Étudiant,25094
+ST1-47,Abonnement,18365
+ST1-47,Autre,9
+ST1-47,Carte rechargeable,27145
+ST1-47,Préjudice (régularisation),1
+ST1-47,Ticket unitaire,27943
+ST1-47,Titre exploitation / partenaire,31
+ST1-47,Étudiant,11256
+ST2-11,Abonnement,4455
+ST2-11,Carte rechargeable,8101
+ST2-11,Préjudice (régularisation),6
+ST2-11,Ticket unitaire,16769
+ST2-11,Titre exploitation / partenaire,26
+ST2-11,Étudiant,4715
+ST2-12,Abonnement,2210
+ST2-12,Carte rechargeable,1746
+ST2-12,Ticket unitaire,1520
+ST2-12,Titre exploitation / partenaire,6
+ST2-12,Étudiant,255
+ST2-13,Abonnement,4958
+ST2-13,Carte rechargeable,6477
+ST2-13,Préjudice (régularisation),2
+ST2-13,Ticket unitaire,7049
+ST2-13,Titre exploitation / partenaire,28
+ST2-13,Étudiant,2237
+ST2-14,Abonnement,6525
+ST2-14,Carte rechargeable,7718
+ST2-14,Préjudice (régularisation),2
+ST2-14,Ticket unitaire,8302
+ST2-14,Titre exploitation / partenaire,15
+ST2-14,Étudiant,3557
+ST2-15,Abonnement,4067
+ST2-15,Carte rechargeable,3428
+ST2-15,Préjudice (régularisation),6
+ST2-15,Ticket unitaire,3488
+ST2-15,Titre exploitation / partenaire,5
+ST2-15,Étudiant,6026
+ST2-16,Abonnement,20095
+ST2-16,Carte rechargeable,32737
+ST2-16,Préjudice (régularisation),19
+ST2-16,Ticket unitaire,24766
+ST2-16,Titre exploitation / partenaire,55
+ST2-16,Étudiant,9385
+ST2-17,Abonnement,9735
+ST2-17,Autre,1
+ST2-17,Carte rechargeable,10452
+ST2-17,Préjudice (régularisation),6
+ST2-17,Ticket unitaire,9296
+ST2-17,Titre exploitation / partenaire,21
+ST2-17,Étudiant,6712
+ST2-18,Abonnement,695
+ST2-18,Carte rechargeable,775
+ST2-18,Ticket unitaire,1245
+ST2-18,Titre exploitation / partenaire,94
+ST2-18,Étudiant,794
+ST2-19,Abonnement,4581
+ST2-19,Carte rechargeable,4343
+ST2-19,Préjudice (régularisation),11
+ST2-19,Ticket unitaire,3524
+ST2-19,Titre exploitation / partenaire,7
+ST2-19,Étudiant,1601
+ST2-20,Abonnement,6001
+ST2-20,Carte rechargeable,5987
+ST2-20,Préjudice (régularisation),5
+ST2-20,Ticket unitaire,4288
+ST2-20,Titre exploitation / partenaire,24
+ST2-20,Étudiant,2578
+ST2-21,Abonnement,20238
+ST2-21,Carte rechargeable,12963
+ST2-21,Préjudice (régularisation),5
+ST2-21,Ticket unitaire,8843
+ST2-21,Titre exploitation / partenaire,53
+ST2-21,Étudiant,7720
+ST2-22,Abonnement,6472
+ST2-22,Carte rechargeable,6331
+ST2-22,Préjudice (régularisation),1
+ST2-22,Ticket unitaire,4302
+ST2-22,Titre exploitation / partenaire,25
+ST2-22,Étudiant,3290
+ST2-23,Abonnement,2567
+ST2-23,Carte rechargeable,4183
+ST2-23,Préjudice (régularisation),8
+ST2-23,Ticket unitaire,4205
+ST2-23,Titre exploitation / partenaire,12
+ST2-23,Étudiant,2115
+ST2-24,Abonnement,42124
+ST2-24,Autre,1
+ST2-24,Carte rechargeable,43167
+ST2-24,Préjudice (régularisation),39
+ST2-24,Ticket unitaire,37845
+ST2-24,Titre exploitation / partenaire,97
+ST2-24,Étudiant,33758
+ST2-25,Abonnement,6175
+ST2-25,Carte rechargeable,5039
+ST2-25,Préjudice (régularisation),1
+ST2-25,Ticket unitaire,4037
+ST2-25,Titre exploitation / partenaire,9
+ST2-25,Étudiant,2777
+ST2-26,Abonnement,5787
+ST2-26,Carte rechargeable,5694
+ST2-26,Ticket unitaire,4595
+ST2-26,Titre exploitation / partenaire,20
+ST2-26,Étudiant,3110
+ST2-27,Abonnement,6865
+ST2-27,Carte rechargeable,5386
+ST2-27,Préjudice (régularisation),9
+ST2-27,Ticket unitaire,3454
+ST2-27,Titre exploitation / partenaire,13
+ST2-27,Étudiant,5511
+ST2-28,Abonnement,8216
+ST2-28,Carte rechargeable,10641
+ST2-28,Préjudice (régularisation),13
+ST2-28,Ticket unitaire,9344
+ST2-28,Titre exploitation / partenaire,25
+ST2-28,Étudiant,4137
+ST2-29,Abonnement,22549
+ST2-29,Carte rechargeable,28755
+ST2-29,Préjudice (régularisation),11
+ST2-29,Ticket unitaire,25356
+ST2-29,Titre exploitation / partenaire,58
+ST2-29,Étudiant,13541
+ST2-30,Abonnement,5537
+ST2-30,Carte rechargeable,5096
+ST2-30,Préjudice (régularisation),1
+ST2-30,Ticket unitaire,4372
+ST2-30,Titre exploitation / partenaire,25
+ST2-30,Étudiant,4159
+ST2-31,Abonnement,19454
+ST2-31,Autre,1
+ST2-31,Carte rechargeable,19724
+ST2-31,Préjudice (régularisation),4
+ST2-31,Ticket unitaire,16974
+ST2-31,Titre exploitation / partenaire,75
+ST2-31,Étudiant,14473
+ST2-33,Abonnement,4607
+ST2-33,Carte rechargeable,4046
+ST2-33,Ticket unitaire,2701
+ST2-33,Titre exploitation / partenaire,11
+ST2-33,Étudiant,3509
+ST2-34,Abonnement,34016
+ST2-34,Carte rechargeable,36995
+ST2-34,Open Payment (carte bancaire),4
+ST2-34,Préjudice (régularisation),2
+ST2-34,Ticket unitaire,29472
+ST2-34,Titre exploitation / partenaire,270
+ST2-34,Étudiant,22462
+ST2-35,Abonnement,4701
+ST2-35,Autre,1
+ST2-35,Carte rechargeable,3557
+ST2-35,Préjudice (régularisation),2
+ST2-35,Ticket unitaire,3151
+ST2-35,Titre exploitation / partenaire,38
+ST2-35,Étudiant,3149
+ST2-36,Abonnement,10205
+ST2-36,Carte rechargeable,7488
+ST2-36,Préjudice (régularisation),2
+ST2-36,Ticket unitaire,5205
+ST2-36,Titre exploitation / partenaire,23
+ST2-36,Étudiant,6301
+ST2-37,Abonnement,5793
+ST2-37,Carte rechargeable,4901
+ST2-37,Préjudice (régularisation),3
+ST2-37,Ticket unitaire,3051
+ST2-37,Titre exploitation / partenaire,31
+ST2-37,Étudiant,5265
+ST2-38,Abonnement,9788
+ST2-38,Carte rechargeable,9742
+ST2-38,Préjudice (régularisation),2
+ST2-38,Ticket unitaire,6929
+ST2-38,Titre exploitation / partenaire,43
+ST2-38,Étudiant,10384
+ST2-39,Abonnement,7533
+ST2-39,Autre,1
+ST2-39,Carte rechargeable,7437
+ST2-39,Ticket unitaire,6278
+ST2-39,Titre exploitation / partenaire,28
+ST2-39,Étudiant,7607
+ST2-40,Abonnement,2773
+ST2-40,Carte rechargeable,2764
+ST2-40,Préjudice (régularisation),2
+ST2-40,Ticket unitaire,3289
+ST2-40,Titre exploitation / partenaire,32
+ST2-40,Étudiant,2288
+ST2-41,Abonnement,2785
+ST2-41,Carte rechargeable,3917
+ST2-41,Préjudice (régularisation),1
+ST2-41,Ticket unitaire,4691
+ST2-41,Titre exploitation / partenaire,45
+ST2-41,Étudiant,3297
+ST2-42,Abonnement,5453
+ST2-42,Carte rechargeable,5787
+ST2-42,Préjudice (régularisation),1
+ST2-42,Ticket unitaire,6254
+ST2-42,Titre exploitation / partenaire,26
+ST2-42,Étudiant,5816
+ST2-43,Abonnement,12447
+ST2-43,Autre,2
+ST2-43,Carte rechargeable,13373
+ST2-43,Préjudice (régularisation),10
+ST2-43,Ticket unitaire,16594
+ST2-43,Titre exploitation / partenaire,170
+ST2-43,Étudiant,11186
+ST3-01,Abonnement,11676
+ST3-01,Carte rechargeable,14852
+ST3-01,Open Payment (carte bancaire),20
+ST3-01,Préjudice (régularisation),7
+ST3-01,Ticket unitaire,15986
+ST3-01,Titre exploitation / partenaire,75
+ST3-01,Étudiant,7432
+ST3-02,Abonnement,18429
+ST3-02,Carte rechargeable,15943
+ST3-02,Préjudice (régularisation),2
+ST3-02,Ticket unitaire,11471
+ST3-02,Titre exploitation / partenaire,59
+ST3-02,Étudiant,9436
+ST3-03,Abonnement,20524
+ST3-03,Carte rechargeable,20817
+ST3-03,Open Payment (carte bancaire),11
+ST3-03,Ticket unitaire,14712
+ST3-03,Titre exploitation / partenaire,52
+ST3-03,Étudiant,9560
+ST3-04,Abonnement,5337
+ST3-04,Carte rechargeable,5126
+ST3-04,Préjudice (régularisation),3
+ST3-04,Ticket unitaire,3711
+ST3-04,Titre exploitation / partenaire,24
+ST3-04,Étudiant,2778
+ST3-05,Abonnement,5099
+ST3-05,Carte rechargeable,5497
+ST3-05,Préjudice (régularisation),3
+ST3-05,Ticket unitaire,4324
+ST3-05,Titre exploitation / partenaire,21
+ST3-05,Étudiant,4701
+ST3-06,Abonnement,6654
+ST3-06,Carte rechargeable,8744
+ST3-06,Préjudice (régularisation),3
+ST3-06,Ticket unitaire,9442
+ST3-06,Titre exploitation / partenaire,24
+ST3-06,Étudiant,2803
+ST3-07,Abonnement,27946
+ST3-07,Carte rechargeable,34366
+ST3-07,Open Payment (carte bancaire),1
+ST3-07,Préjudice (régularisation),9
+ST3-07,Ticket unitaire,27915
+ST3-07,Titre exploitation / partenaire,124
+ST3-07,Étudiant,18980
+ST3-08,Abonnement,2916
+ST3-08,Carte rechargeable,3215
+ST3-08,Ticket unitaire,2836
+ST3-08,Titre exploitation / partenaire,12
+ST3-08,Étudiant,1800
+ST3-09,Abonnement,6381
+ST3-09,Carte rechargeable,7170
+ST3-09,Préjudice (régularisation),2
+ST3-09,Ticket unitaire,5530
+ST3-09,Titre exploitation / partenaire,36
+ST3-09,Étudiant,4911
+ST3-10,Abonnement,7232
+ST3-10,Carte rechargeable,7163
+ST3-10,Préjudice (régularisation),1
+ST3-10,Ticket unitaire,5996
+ST3-10,Titre exploitation / partenaire,29
+ST3-10,Étudiant,7126
+ST3-11,Abonnement,4799
+ST3-11,Carte rechargeable,5131
+ST3-11,Ticket unitaire,3996
+ST3-11,Titre exploitation / partenaire,5
+ST3-11,Étudiant,3955
+ST3-12,Abonnement,38982
+ST3-12,Carte rechargeable,49897
+ST3-12,Open Payment (carte bancaire),9
+ST3-12,Préjudice (régularisation),7
+ST3-12,Ticket unitaire,33546
+ST3-12,Titre exploitation / partenaire,176
+ST3-12,Étudiant,36604
+ST3-13,Abonnement,5218
+ST3-13,Carte rechargeable,4389
+ST3-13,Préjudice (régularisation),2
+ST3-13,Ticket unitaire,3079
+ST3-13,Titre exploitation / partenaire,49
+ST3-13,Étudiant,4425
+ST3-14,Abonnement,6334
+ST3-14,Carte rechargeable,5281
+ST3-14,Ticket unitaire,4504
+ST3-14,Titre exploitation / partenaire,47
+ST3-14,Étudiant,5364
+ST3-15,Abonnement,4418
+ST3-15,Carte rechargeable,3499
+ST3-15,Ticket unitaire,2772
+ST3-15,Titre exploitation / partenaire,38
+ST3-15,Étudiant,5444
+ST3-16,Abonnement,3747
+ST3-16,Carte rechargeable,3659
+ST3-16,Ticket unitaire,2535
+ST3-16,Titre exploitation / partenaire,18
+ST3-16,Étudiant,4396
+ST3-17,Abonnement,18270
+ST3-17,Carte rechargeable,18272
+ST3-17,Préjudice (régularisation),2
+ST3-17,Ticket unitaire,13484
+ST3-17,Titre exploitation / partenaire,244
+ST3-17,Étudiant,21904
+ST3-18,Abonnement,3428
+ST3-18,Carte rechargeable,3390
+ST3-18,Ticket unitaire,2645
+ST3-18,Titre exploitation / partenaire,40
+ST3-18,Étudiant,3509
+ST3-19,Abonnement,4233
+ST3-19,Carte rechargeable,4587
+ST3-19,Ticket unitaire,3317
+ST3-19,Titre exploitation / partenaire,7
+ST3-19,Étudiant,3903
+ST3-20,Abonnement,4238
+ST3-20,Carte rechargeable,5185
+ST3-20,Ticket unitaire,4843
+ST3-20,Titre exploitation / partenaire,62
+ST3-20,Étudiant,3596
+ST4-01,Abonnement,27434
+ST4-01,Autre,1
+ST4-01,Carte rechargeable,22995
+ST4-01,Open Payment (carte bancaire),41
+ST4-01,Préjudice (régularisation),2
+ST4-01,Ticket unitaire,19021
+ST4-01,Titre exploitation / partenaire,78
+ST4-01,Étudiant,20162
+ST4-02,Abonnement,8989
+ST4-02,Autre,1
+ST4-02,Carte rechargeable,7166
+ST4-02,Préjudice (régularisation),1
+ST4-02,Ticket unitaire,5120
+ST4-02,Titre exploitation / partenaire,16
+ST4-02,Étudiant,3316
+ST4-03,Abonnement,18705
+ST4-03,Carte rechargeable,16753
+ST4-03,Préjudice (régularisation),2
+ST4-03,Ticket unitaire,10942
+ST4-03,Titre exploitation / partenaire,55
+ST4-03,Étudiant,9439
+ST4-04,Abonnement,6599
+ST4-04,Carte rechargeable,4186
+ST4-04,Open Payment (carte bancaire),5
+ST4-04,Ticket unitaire,2531
+ST4-04,Titre exploitation / partenaire,13
+ST4-04,Étudiant,2106
+ST4-05,Abonnement,7417
+ST4-05,Carte rechargeable,5386
+ST4-05,Open Payment (carte bancaire),3
+ST4-05,Ticket unitaire,3359
+ST4-05,Titre exploitation / partenaire,42
+ST4-05,Étudiant,2822
+ST4-06,Abonnement,3665
+ST4-06,Carte rechargeable,2744
+ST4-06,Préjudice (régularisation),2
+ST4-06,Ticket unitaire,2093
+ST4-06,Titre exploitation / partenaire,15
+ST4-06,Étudiant,7761
+ST4-07,Abonnement,3038
+ST4-07,Carte rechargeable,3224
+ST4-07,Préjudice (régularisation),3
+ST4-07,Ticket unitaire,3486
+ST4-07,Titre exploitation / partenaire,14
+ST4-07,Étudiant,2039
+ST4-08,Abonnement,22951
+ST4-08,Carte rechargeable,20515
+ST4-08,Préjudice (régularisation),6
+ST4-08,Ticket unitaire,15792
+ST4-08,Titre exploitation / partenaire,75
+ST4-08,Étudiant,16424
+ST4-09,Abonnement,7505
+ST4-09,Carte rechargeable,5943
+ST4-09,Ticket unitaire,4707
+ST4-09,Titre exploitation / partenaire,40
+ST4-09,Étudiant,4745
+ST4-10,Abonnement,4526
+ST4-10,Carte rechargeable,3410
+ST4-10,Ticket unitaire,2746
+ST4-10,Titre exploitation / partenaire,17
+ST4-10,Étudiant,3197
+ST4-11,Abonnement,7735
+ST4-11,Carte rechargeable,7671
+ST4-11,Ticket unitaire,4949
+ST4-11,Titre exploitation / partenaire,21
+ST4-11,Étudiant,7451
+ST4-12,Abonnement,4934
+ST4-12,Carte rechargeable,3814
+ST4-12,Ticket unitaire,3057
+ST4-12,Titre exploitation / partenaire,31
+ST4-12,Étudiant,7796
+ST4-13,Abonnement,21524
+ST4-13,Carte rechargeable,18163
+ST4-13,Préjudice (régularisation),8
+ST4-13,Ticket unitaire,12913
+ST4-13,Titre exploitation / partenaire,257
+ST4-13,Étudiant,24483
+ST4-14,Abonnement,4652
+ST4-14,Carte rechargeable,3310
+ST4-14,Open Payment (carte bancaire),1
+ST4-14,Ticket unitaire,2442
+ST4-14,Titre exploitation / partenaire,32
+ST4-14,Étudiant,2807
+ST4-15,Abonnement,7847
+ST4-15,Carte rechargeable,6907
+ST4-15,Préjudice (régularisation),8
+ST4-15,Ticket unitaire,6314
+ST4-15,Titre exploitation / partenaire,74
+ST4-15,Étudiant,25548
+ST4-16,Abonnement,3555
+ST4-16,Carte rechargeable,3174
+ST4-16,Ticket unitaire,2437
+ST4-16,Titre exploitation / partenaire,28
+ST4-16,Étudiant,4868
+ST4-17,Abonnement,16334
+ST4-17,Carte rechargeable,13463
+ST4-17,Open Payment (carte bancaire),4
+ST4-17,Ticket unitaire,9061
+ST4-17,Titre exploitation / partenaire,227
+ST4-17,Étudiant,22088
+ST4-18,Abonnement,5045
+ST4-18,Carte rechargeable,4060
+ST4-18,Ticket unitaire,2502
+ST4-18,Titre exploitation / partenaire,19
+ST4-18,Étudiant,3325
+ST4-19,Abonnement,6733
+ST4-19,Carte rechargeable,5760
+ST4-19,Ticket unitaire,4071
+ST4-19,Titre exploitation / partenaire,30
+ST4-19,Étudiant,4990
+ST5-01,Abonnement,4000
+ST5-01,Carte rechargeable,4868
+ST5-01,Ticket unitaire,3067
+ST5-01,Titre exploitation / partenaire,16
+ST5-01,Étudiant,8638
+ST5-02,Abonnement,4115
+ST5-02,Carte rechargeable,5740
+ST5-02,Ticket unitaire,3974
+ST5-02,Titre exploitation / partenaire,43
+ST5-02,Étudiant,7458
+ST5-03,Abonnement,577
+ST5-03,Carte rechargeable,878
+ST5-03,Ticket unitaire,625
+ST5-03,Titre exploitation / partenaire,6
+ST5-03,Étudiant,722
+ST5-04,Abonnement,2410
+ST5-04,Carte rechargeable,2634
+ST5-04,Ticket unitaire,1886
+ST5-04,Titre exploitation / partenaire,21
+ST5-04,Étudiant,4514
+ST5-05,Abonnement,3273
+ST5-05,Carte rechargeable,4374
+ST5-05,Ticket unitaire,2829
+ST5-05,Titre exploitation / partenaire,21
+ST5-05,Étudiant,8774
+ST5-06,Abonnement,4833
+ST5-06,Carte rechargeable,6197
+ST5-06,Ticket unitaire,4622
+ST5-06,Titre exploitation / partenaire,24
+ST5-06,Étudiant,8283
+ST5-07,Abonnement,2317
+ST5-07,Carte rechargeable,2670
+ST5-07,Ticket unitaire,1642
+ST5-07,Titre exploitation / partenaire,20
+ST5-07,Étudiant,4354
+ST5-08,Abonnement,32110
+ST5-08,Carte rechargeable,41258
+ST5-08,Open Payment (carte bancaire),3
+ST5-08,Préjudice (régularisation),4
+ST5-08,Ticket unitaire,25616
+ST5-08,Titre exploitation / partenaire,179
+ST5-08,Étudiant,34675
+ST5-09,Abonnement,2079
+ST5-09,Carte rechargeable,2220
+ST5-09,Ticket unitaire,1409
+ST5-09,Titre exploitation / partenaire,37
+ST5-09,Étudiant,3043
+ST5-10,Abonnement,2415
+ST5-10,Carte rechargeable,3176
+ST5-10,Préjudice (régularisation),5
+ST5-10,Ticket unitaire,2301
+ST5-10,Titre exploitation / partenaire,20
+ST5-10,Étudiant,3695
+ST5-11,Abonnement,4408
+ST5-11,Carte rechargeable,7139
+ST5-11,Ticket unitaire,5692
+ST5-11,Titre exploitation / partenaire,23
+ST5-11,Étudiant,10858
+ST5-12,Abonnement,3214
+ST5-12,Carte rechargeable,3867
+ST5-12,Ticket unitaire,2537
+ST5-12,Titre exploitation / partenaire,7
+ST5-12,Étudiant,4882
+ST5-13,Abonnement,6003
+ST5-13,Carte rechargeable,7776
+ST5-13,Open Payment (carte bancaire),1
+ST5-13,Ticket unitaire,5420
+ST5-13,Titre exploitation / partenaire,40
+ST5-13,Étudiant,6276
+ST5-14,Abonnement,4091
+ST5-14,Carte rechargeable,6549
+ST5-14,Ticket unitaire,4217
+ST5-14,Titre exploitation / partenaire,19
+ST5-14,Étudiant,3923
+ST5-15,Abonnement,628
+ST5-15,Carte rechargeable,582
+ST5-15,Ticket unitaire,537
+ST5-15,Étudiant,953
+ST5-16,Abonnement,776
+ST5-16,Carte rechargeable,1069
+ST5-16,Ticket unitaire,682
+ST5-16,Titre exploitation / partenaire,6
+ST5-16,Étudiant,264
+ST5-17,Abonnement,4938
+ST5-17,Carte rechargeable,6261
+ST5-17,Open Payment (carte bancaire),3
+ST5-17,Préjudice (régularisation),4
+ST5-17,Ticket unitaire,3034
+ST5-17,Titre exploitation / partenaire,3
+ST5-17,Étudiant,1523
+ST5-18,Abonnement,7001
+ST5-18,Carte rechargeable,7705
+ST5-18,Open Payment (carte bancaire),3
+ST5-18,Ticket unitaire,5310
+ST5-18,Titre exploitation / partenaire,18
+ST5-18,Étudiant,7505
+ST5-19,Abonnement,1626
+ST5-19,Carte rechargeable,2510
+ST5-19,Ticket unitaire,1574
+ST5-19,Titre exploitation / partenaire,3
+ST5-19,Étudiant,1292
+ST5-20,Abonnement,10676
+ST5-20,Carte rechargeable,20816
+ST5-20,Préjudice (régularisation),1
+ST5-20,Ticket unitaire,16491
+ST5-20,Titre exploitation / partenaire,31
+ST5-20,Étudiant,30132
+ST6-01,Abonnement,23151
+ST6-01,Carte rechargeable,17682
+ST6-01,Open Payment (carte bancaire),2
+ST6-01,Préjudice (régularisation),3
+ST6-01,Ticket unitaire,10223
+ST6-01,Titre exploitation / partenaire,53
+ST6-01,Étudiant,7851
+ST6-02,Abonnement,3519
+ST6-02,Carte rechargeable,3290
+ST6-02,Ticket unitaire,1883
+ST6-02,Titre exploitation / partenaire,3
+ST6-02,Étudiant,1155
+ST6-03,Abonnement,2963
+ST6-03,Carte rechargeable,2712
+ST6-03,Préjudice (régularisation),2
+ST6-03,Ticket unitaire,2175
+ST6-03,Titre exploitation / partenaire,16
+ST6-03,Étudiant,1102
+ST6-04,Abonnement,20843
+ST6-04,Carte rechargeable,32880
+ST6-04,Préjudice (régularisation),17
+ST6-04,Ticket unitaire,24097
+ST6-04,Titre exploitation / partenaire,26
+ST6-04,Étudiant,8614
+ST6-05,Abonnement,2543
+ST6-05,Carte rechargeable,2213
+ST6-05,Ticket unitaire,2540
+ST6-05,Titre exploitation / partenaire,2
+ST6-05,Étudiant,2895
+ST6-06,Abonnement,3871
+ST6-06,Carte rechargeable,4795
+ST6-06,Open Payment (carte bancaire),2
+ST6-06,Ticket unitaire,3913
+ST6-06,Titre exploitation / partenaire,2
+ST6-06,Étudiant,2593
+ST6-07,Abonnement,1912
+ST6-07,Carte rechargeable,2177
+ST6-07,Ticket unitaire,1707
+ST6-07,Titre exploitation / partenaire,3
+ST6-07,Étudiant,1195
+ST6-08,Abonnement,1173
+ST6-08,Autre,1
+ST6-08,Carte rechargeable,1384
+ST6-08,Ticket unitaire,1089
+ST6-08,Titre exploitation / partenaire,2
+ST6-08,Étudiant,1825
+ST6-09,Abonnement,1522
+ST6-09,Carte rechargeable,1774
+ST6-09,Ticket unitaire,1262
+ST6-09,Titre exploitation / partenaire,4
+ST6-09,Étudiant,1346
+ST6-10,Abonnement,5098
+ST6-10,Carte rechargeable,4976
+ST6-10,Ticket unitaire,3640
+ST6-10,Titre exploitation / partenaire,22
+ST6-10,Étudiant,1960
+ST6-11,Abonnement,1498
+ST6-11,Carte rechargeable,1761
+ST6-11,Préjudice (régularisation),2
+ST6-11,Ticket unitaire,1592
+ST6-11,Titre exploitation / partenaire,9
+ST6-11,Étudiant,785
+ST6-12,Abonnement,5040
+ST6-12,Carte rechargeable,4790
+ST6-12,Open Payment (carte bancaire),1
+ST6-12,Préjudice (régularisation),4
+ST6-12,Ticket unitaire,3535
+ST6-12,Titre exploitation / partenaire,11
+ST6-12,Étudiant,1984
+ST6-13,Abonnement,1576
+ST6-13,Autre,1
+ST6-13,Carte rechargeable,1450
+ST6-13,Ticket unitaire,1102
+ST6-13,Titre exploitation / partenaire,4
+ST6-13,Étudiant,796
+ST6-14,Abonnement,2333
+ST6-14,Carte rechargeable,2267
+ST6-14,Ticket unitaire,1546
+ST6-14,Titre exploitation / partenaire,7
+ST6-14,Étudiant,1633
+ST6-15,Abonnement,4110
+ST6-15,Carte rechargeable,4257
+ST6-15,Préjudice (régularisation),1
+ST6-15,Ticket unitaire,3150
+ST6-15,Titre exploitation / partenaire,20
+ST6-15,Étudiant,2168
+ST6-16,Abonnement,8281
+ST6-16,Carte rechargeable,9464
+ST6-16,Open Payment (carte bancaire),1
+ST6-16,Ticket unitaire,6710
+ST6-16,Titre exploitation / partenaire,12
+ST6-16,Étudiant,3739
+ST6-17,Abonnement,3680
+ST6-17,Carte rechargeable,4053
+ST6-17,Préjudice (régularisation),2
+ST6-17,Ticket unitaire,3107
+ST6-17,Titre exploitation / partenaire,7
+ST6-17,Étudiant,2018
+ST6-18,Abonnement,2102
+ST6-18,Carte rechargeable,2074
+ST6-18,Ticket unitaire,1367
+ST6-18,Titre exploitation / partenaire,7
+ST6-18,Étudiant,1064
+ST6-19,Abonnement,3361
+ST6-19,Carte rechargeable,4144
+ST6-19,Ticket unitaire,2646
+ST6-19,Titre exploitation / partenaire,2
+ST6-19,Étudiant,2046
+ST6-20,Abonnement,3940
+ST6-20,Carte rechargeable,3851
+ST6-20,Ticket unitaire,2336
+ST6-20,Titre exploitation / partenaire,17
+ST6-20,Étudiant,1353
+ST6-21,Abonnement,3755
+ST6-21,Carte rechargeable,3726
+ST6-21,Préjudice (régularisation),2
+ST6-21,Ticket unitaire,2385
+ST6-21,Titre exploitation / partenaire,2
+ST6-21,Étudiant,1039
+ST6-22,Abonnement,5581
+ST6-22,Carte rechargeable,4605
+ST6-22,Préjudice (régularisation),7
+ST6-22,Ticket unitaire,4014
+ST6-22,Titre exploitation / partenaire,10
+ST6-22,Étudiant,2233

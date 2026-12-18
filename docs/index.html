@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAROS · Tableau de bord de la fraude estimée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/echarts.min.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">V</div>
+    <div><div class="brand-name">VAROS</div><div class="brand-sub">Smart Transit Analytics</div></div>
+  </div>
+  <div class="sep"></div>
+  <nav>
+    <a href="#reseau" class="active"><span class="ico">◉</span>Vue réseau</a>
+    <a href="#station"><span class="ico">◎</span>Station</a>
+    <a href="#horaire"><span class="ico">◷</span>Profil horaire</a>
+    <a href="#classement"><span class="ico">≡</span>Classement</a>
+    <a href="#plan"><span class="ico">⚑</span>Plan de contrôle</a>
+    <a href="#calibrage"><span class="ico">⚖</span>Calibrage</a>
+  </nav>
+  <div class="side-card">
+    <div class="side-card-icon">i</div>
+    <h4>Données simulées</h4>
+    <p>Validations <b>réelles</b> RATP Dev (1er–8 déc. 2026). Pesées et fraude <b>simulées</b> en attendant les données de charge.</p>
+    <a class="btn-light" href="https://github.com/Louis577-web/varos-dashboard" target="_blank" rel="noopener">Code source</a>
+  </div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div>
+      <div class="crumb">Pages / <b>Tableau de bord</b></div>
+      <h1>Fraude estimée par station</h1>
+    </div>
+    <div class="filters">
+      <div class="chips" id="chipsLigne"></div>
+      <label class="field">Jour
+        <select id="selJour"></select>
+      </label>
+      <label class="field">Créneau
+        <span class="range2"><select id="hMin"></select>–<select id="hMax"></select></span>
+      </label>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="card kpi"><div><div class="kpi-label">Taux de fraude estimé</div><div class="kpi-val" id="kTaux">–</div><div class="kpi-sub" id="kTauxIC">–</div></div><div class="kpi-ico teal">%</div></div>
+    <div class="card kpi"><div><div class="kpi-label">Voyageurs estimés (pesée)</div><div class="kpi-val" id="kVoy">–</div><div class="kpi-sub" id="kVal">–</div></div><div class="kpi-ico teal">⚖</div></div>
+    <div class="card kpi"><div><div class="kpi-label">Fraudeurs estimés</div><div class="kpi-val" id="kFr">–</div><div class="kpi-sub" id="kFrSub">–</div></div><div class="kpi-ico red">!</div></div>
+    <div class="card kpi"><div><div class="kpi-label">Manque à gagner (borne haute)</div><div class="kpi-val" id="kDH">–</div><div class="kpi-sub">au tarif unitaire de 8 DH</div></div><div class="kpi-ico navy">DH</div></div>
+  </section>
+
+  <section class="grid-main" id="reseau">
+    <div class="card map-card">
+      <div class="card-head">
+        <div><h3>Carte des zones à risque</h3><p class="muted">Bulle = station · taille = fraudeurs estimés · couleur = taux estimé · les bulles qui pulsent dépassent le seuil. Molette pour zoomer, glisser pour déplacer, clic pour le détail.</p></div>
+        <div class="map-tools">
+          <label class="toggle"><input type="checkbox" id="onlyRisk"> Seulement taux ≥ <b id="seuilLbl">20</b> %</label>
+          <input type="range" id="seuil" min="5" max="35" value="20">
+          <button class="btn-icon" id="zIn" title="Zoomer">+</button><button class="btn-icon" id="zOut" title="Dézoomer">−</button><button class="btn-icon" id="zReset" title="Recentrer">⟲</button>
+        </div>
+      </div>
+      <div class="map-wrap" id="mapWrap">
+        <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="tooltip" id="tip"></div>
+        <div class="legend">
+          <div class="legend-title">Taux estimé</div>
+          <div class="legend-bar"></div>
+          <div class="legend-ticks"><span>≤ 8 %</span><span>15 %</span><span>22 %</span><span>30 %+</span></div>
+        </div>
+      </div>
+      <div class="alerts-head"><h4>Alertes prioritaires</h4><span class="muted small">5 stations au plus grand nombre de fraudeurs estimés, avec le créneau le plus critique</span></div>
+      <div class="alerts" id="alerts"></div>
+    </div>
+
+    <div class="card station-card" id="station">
+      <div class="hero">
+        <div class="hero-top"><span class="badge" id="sLigne">T1</span><span class="hero-code" id="sCode">–</span></div>
+        <h2 id="sNom">Réseau complet</h2>
+        <div class="hero-rate"><span id="sTaux">–</span><small>taux de fraude estimé</small></div>
+        <div class="hero-ic" id="sIC">–</div>
+        <div class="gauge"><div class="gauge-fill" id="sGauge"></div><div class="gauge-mark" id="sVraiMark" title="Taux « vrai » de la simulation"></div></div>
+        <div class="hero-legend"><span>0 %</span><span id="sVrai">vrai simulé : –</span><span>40 %</span></div>
+      </div>
+      <div class="station-stats">
+        <div><div class="stat-v" id="sV">–</div><div class="stat-l">validations réelles</div></div>
+        <div><div class="stat-v" id="sN">–</div><div class="stat-l">voyageurs estimés</div></div>
+        <div><div class="stat-v" id="sF">–</div><div class="stat-l">fraudeurs estimés</div></div>
+        <div><div class="stat-v" id="sRang">–</div><div class="stat-l">rang de risque</div></div>
+      </div>
+      <div class="mini-title">Titres validés (données réelles)</div>
+      <div id="chartProduits" class="chart-sm"></div>
+      <div class="station-foot" id="sEv">–</div>
+      <button class="btn-ghost" id="btnReseau">Revenir au réseau complet</button>
+    </div>
+  </section>
+
+  <section class="grid-2" id="horaire">
+    <div class="card">
+      <div class="card-head"><div><h3 id="hTitle">Profil horaire · réseau</h3><p class="muted">Voyageurs estimés par la pesée vs validations, et taux estimé par créneau.</p></div></div>
+      <div id="chartHoraire" class="chart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>Carte de chaleur ligne × heure</h3><p class="muted">Taux de fraude estimé, sur les jours sélectionnés.</p></div></div>
+      <div id="chartHeat" class="chart"></div>
+    </div>
+  </section>
+
+  <section class="grid-2" id="classement">
+    <div class="card">
+      <div class="card-head"><div><h3>Stations les plus à risque</h3><p class="muted">Classées par nombre de fraudeurs estimés (volume × taux).</p></div>
+        <select id="triPar" class="select-sm"><option value="F">Fraudeurs estimés</option><option value="tau">Taux estimé</option></select></div>
+      <div class="table-wrap"><table id="tblTop"><thead><tr><th>#</th><th>Station</th><th>Ligne</th><th class="r">Taux</th><th class="r">IC 90 %</th><th class="r">Fraudeurs</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card" id="plan">
+      <div class="card-head"><div><h3>Plan de contrôle recommandé</h3><p class="muted">Affectation des équipes aux créneaux station × heure où l'on attend le plus de fraudeurs, sur un jour type.</p></div></div>
+      <div class="plan-ctrl">
+        <label>Équipes disponibles par créneau <b id="eqLbl">4</b><input type="range" id="equipes" min="1" max="10" value="4"></label>
+        <label>Jour type <select id="planJour" class="select-sm"><option value="semaine">Semaine</option><option value="samedi">Samedi</option><option value="dimanche">Dimanche</option></select></label>
+      </div>
+      <div id="chartPlan" class="chart-plan"></div>
+      <p class="muted small" id="planNote"></p>
+    </div>
+  </section>
+
+  <section class="grid-2" id="calibrage">
+    <div class="card">
+      <div class="card-head"><div><h3>Calibrage : poids moyen d'un voyageur</h3><p class="muted">Le paramètre critique du modèle. Faites-le varier et observez tout le tableau de bord se recalculer.</p></div></div>
+      <div class="calib">
+        <div class="calib-val"><span id="pLbl">70</span> kg</div>
+        <input type="range" id="poids" min="60" max="80" step="0.5" value="70">
+        <div class="calib-ticks"><span>60 kg</span><span>70 kg (valeur simulée)</span><span>80 kg</span></div>
+      </div>
+      <div id="chartSens" class="chart"></div>
+    </div>
+    <div class="card method">
+      <div class="card-head"><div><h3>Comment l'estimation est calculée</h3></div></div>
+      <ol class="steps">
+        <li><b>Peser.</b> Les capteurs de charge donnent la variation de masse de la rame à chaque arrêt ; le modèle de flux en déduit la masse des voyageurs montés, <i>M</i>.</li>
+        <li><b>Estimer.</b> Voyageurs montés <i>N̂ = M / p̄</i>, avec <i>p̄</i> le poids moyen supposé.</li>
+        <li><b>Comparer.</b> Fraudeurs <i>F̂ = N̂ − V − e·N̂</i>, où <i>V</i> = validations (1<sup>res</sup> montées + correspondances) et <i>e</i> = 3 % de voyageurs dispensés.</li>
+        <li><b>Encadrer.</b> L'intervalle à 90 % combine la variabilité des poids (σ = 13 kg), l'erreur capteur (90 kg par passage), l'erreur du modèle de flux (5 %) et l'incertitude résiduelle du calibrage du poids moyen (± 1,5 kg), qui domine à l'échelle d'une ligne.</li>
+        <li><b>Cibler.</b> Les créneaux station × heure au plus grand nombre de fraudeurs attendus reçoivent les équipes.</li>
+      </ol>
+      <div class="warn">Les volumes de validations sont réels. Les pesées, la répartition horaire et la fraude sont <b>simulées</b> : les taux affichés ne décrivent pas la fraude réelle du réseau.</div>
+    </div>
+  </section>
+  <footer>VAROS · Projet innovation École Centrale Casablanca × RATP Dev Casablanca · prototype sur données simulées · carte réseau © RATP Dev Casablanca</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
