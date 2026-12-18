@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,xcolor,booktabs,tabularx,amsmath,enumitem,float,caption}
+\usepackage{titlesec,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tcolorbox}
+
+\definecolor{navy}{HTML}{0E2A47}
+\definecolor{teal}{HTML}{1E9AA8}
+\definecolor{teal2}{HTML}{61B8C2}
+\definecolor{teal4}{HTML}{C7E6E9}
+\definecolor{rouge}{HTML}{E0393E}
+\definecolor{gris}{HTML}{738394}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\color{teal}\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\color{teal}\thesubsection}{0.5em}{}
+\captionsetup{font=small,labelfont={bf,color=navy}}
+\setlist{itemsep=2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{gris}VAROS · Prototype du tableau de bord}
+\fancyhead[R]{\small\color{gris}Projet innovation 2026--2027}
+\fancyfoot[C]{\small\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtcolorbox{encadre}[1][]{colback=teal4!45,colframe=teal,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,#1}
+\newtcolorbox{alerte}{colback=rouge!6,colframe=rouge,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=6pt,bottom=6pt}
+
+\begin{document}
+
+\begin{titlepage}
+\pagecolor{navy}\color{white}
+\vspace*{3cm}
+{\fontsize{44}{50}\selectfont\bfseries VAROS}\par
+\vspace{2mm}{\Large\color{teal2} Smart Transit Analytics}\par
+\vspace{2cm}
+{\huge\bfseries Prototype du tableau de bord\\[2mm] de la fraude estimée par station}\par
+\vspace{8mm}
+{\Large Du rapport de validations brut au tableau de bord interactif :\\ démarche, choix et résultats}\par
+\vfill
+{\large Projet innovation · École Centrale Casablanca × RATP Dev Casablanca}\par
+\vspace{3mm}
+Louis AHOMIA · Habib MOUNIROU · Yassir JBILI · Bilal HAKMAOUI · Fatima-Ezzahra MLOUKI\par
+\vspace{3mm}
+{\color{teal2}Décembre 2026}\par
+\vspace{1cm}
+\end{titlepage}
+\nopagecolor\color{black}
+
+\tableofcontents
+\vspace{1cm}
+\begin{encadre}
+\textbf{En bref.} Nous avons transformé le rapport de validations transmis par RATP Dev (8 jours, 150 stations, 5{,}08 millions de validations) en tables propres, placé chaque station sur la carte officielle du réseau, simulé les pesées de rames qui nous manquent encore, puis construit un tableau de bord web interactif qui estime le taux de fraude de chaque station avec son intervalle de confiance et cartographie les zones à risque en bulles rouges.
+
+\textbf{Tableau de bord :} \url{https://louis577-web.github.io/varos-dashboard/}\\
+\textbf{Code source :} \url{https://github.com/Louis577-web/varos-dashboard}
+\end{encadre}
+
+\begin{alerte}
+\textbf{Ce qui est réel, ce qui est simulé.} Les validations (volumes, titres, correspondances, événements suspects) sont \textbf{réelles}. Les pesées des rames, la répartition horaire des validations et la fraude sont \textbf{simulées}. Les taux de fraude affichés illustrent la méthode ; ils ne décrivent pas la fraude réelle du réseau.
+\end{alerte}
+
+\newpage
+\section{Objectif et livrables}
+
+La demande était de construire un \textbf{prototype de tableau de bord} qui estime le taux de fraude à une station donnée, à partir de données simulées, en commençant par rendre exploitables les données reçues. Le tableau de bord devait être interactif, représenter les zones à fort risque par des \textbf{bulles rouges sur la carte du réseau}, s'appuyer sur un template de qualité (et non un gabarit générique), reprendre les couleurs du rapport VAROS et être publié sur GitHub.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Livrable} & \textbf{Contenu} \\
+\midrule
+Données nettoyées & \texttt{data/processed/} : référentiel des 150 stations (avec position sur la carte), validations par station et par jour, par famille de titre, événements billettiques suspects. \\
+Données simulées & \texttt{data/simulated/} : 21\,600 créneaux station × jour × heure avec validations, masse mesurée, passages de rames et taux de fraude « vrai ». \\
+Scripts & Quatre scripts Python numérotés, reproductibles (graine fixe), plus l'outil de détection des stations sur la carte. \\
+Tableau de bord & Site web statique (\texttt{docs/}) publié par GitHub Pages. \\
+Ce document & Démarche complète, choix techniques, résultats et limites. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Les données reçues}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Fichier} & \textbf{Usage dans le prototype} \\
+\midrule
+Rapport\_des\_validations\_par\_station.xlsx & Source principale : le terme $V$ du modèle (validations). \\
+Carte réseau.pdf & Fond de carte du tableau de bord et position des stations. \\
+Fréquences de passage T1…BW2.pdf & Nombre de passages de rames par heure, qui fixe l'erreur des capteurs. \\
+Nbr des Rames disponible.png & Contexte (32 rames sur T1, 21 sur T2, 18 sur T3 et T4, 17 sur BW1, 20 sur BW2). \\
+VAROS\_Executive\_Summary.pdf & Charte graphique (couleurs) et hypothèses du modèle (poids moyen 70 kg). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Étape 1 : nettoyer et structurer les validations}
+
+\subsection{Ce que contenait le fichier brut}
+Le classeur contient deux feuilles. La première, « Rapport des validations par station », compte 26\,978 lignes ; la seconde est un tableau de moyennes calculé par formules. Chaque ligne donne, pour un jour, un titre (« produit »), une station, un type d'opération et un sens : le nombre de validations.
+
+\subsection{Problèmes rencontrés et traitement}
+\begin{itemize}
+\item \textbf{En-tête décalé.} Le titre du rapport occupe les trois premières lignes : la lecture démarre à la ligne 4.
+\item \textbf{Codes de station bruts} (\texttt{M--ST1-37}). On garde le code court \texttt{ST1-37}, d'où l'on tire la ligne (ST1 à ST4 = T1 à T4, ST5 = BW1, ST6 = BW2) et le rang de la station sur la ligne.
+\item \textbf{Noms hétérogènes}, tantôt en majuscules (« ST1-37 - ABDELMOUMEN »), tantôt en minuscules (« ST3-01-Casa Port Terminus »), sans accents, avec des espaces parasites. Les noms sont normalisés (« Abdelmoumen », « Casa Port ») et une table de correction rétablit les accents (« Facultés de Médecine », « Préfecture Aïn Sebaâ »…).
+\item \textbf{Types d'opération.} Six libellés sont regroupés en trois catégories : \emph{première montée} (y compris « DEV Glissante »), \emph{correspondance}, et \emph{événement suspect} (« Sortie frauduleuse », « Entrée suspecte », « Tardif », 180 événements en 8 jours). Les événements suspects sont isolés : ce ne sont pas des voyages.
+\item \textbf{Titres.} Onze produits sont regroupés en familles lisibles : ticket unitaire, carte rechargeable, abonnement (mensuel, hebdomadaire, militaire), étudiant, titre d'exploitation, préjudice, Open Payment, autre.
+\end{itemize}
+
+\subsection{Résultat}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & T1 & T2 & T3 & T4 & BW1 & BW2 & Total \\
+\midrule
+Stations & 37 & 32 & 20 & 19 & 20 & 22 & 150 \\
+\bottomrule
+\end{tabular}
+\caption{Stations présentes dans le rapport.}
+\end{table}
+On obtient 5\,078\,711 validations sur 8 jours (1\textsuperscript{er}--8 décembre 2026), dont 3\,559\,871 premières montées et 1\,518\,840 correspondances (30\,\%). Le volume varie de 336\,049 validations le dimanche 6 décembre à 734\,258 le mercredi 2 décembre. Les correspondances comptent dans $V$ : les ignorer gonflerait artificiellement la fraude estimée.
+
+\section{Étape 2 : placer les 150 stations sur la carte du réseau}
+
+La carte officielle est un PDF Illustrator dont les noms de stations sont vectorisés : il n'y a aucun texte à lire. Saisir 150 positions à la main aurait été long et source d'erreurs, nous avons donc automatisé le repérage.
+
+\begin{enumerate}
+\item \textbf{Rendu} de la carte en image à 100 dpi (3\,544 × 2\,751 pixels).
+\item \textbf{Détection des pastilles.} Pour chaque couleur de ligne (orange T1, jaune T2, prune T3, bleu T4, vert foncé BW1, vert clair BW2), on isole le trait, puis on cherche les « trous » blancs et ronds à l'intérieur : ce sont les pastilles de station. Les cercles « C » de correspondance et les losanges du busway sont traités à part.
+\item \textbf{Mise en ordre.} Les pastilles d'une ligne sont triées par distance mesurée \emph{le long du trait} depuis le terminus de départ (distance géodésique), ce qui suit fidèlement les virages.
+\item \textbf{Contrôle visuel et corrections.} On retire les faux positifs (lettres des cartouches « Terminus », pictogrammes) et une station présente sur la carte mais absente du rapport (ST2-32, entre Derb Milan et Hay Adil). Le nombre de pastilles retenues correspond alors exactement au nombre de stations de chaque ligne.
+\item \textbf{Association} de la $k$-ième pastille au $k$-ième code station (ST1-11, ST1-12…), puis vérification en superposant les noms sur la carte (figure~\ref{fig:pos}).
+\end{enumerate}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/positions-stations.jpg}
+\caption{Contrôle du placement : chaque cercle rouge porte le nom de la station du rapport ; il tombe sur la pastille portant le même nom sur la carte officielle.}\label{fig:pos}
+\end{figure}
+
+\section{Étape 3 : simuler les pesées et la fraude}
+
+Le rapport ne contient ni pesées de rames ni horodatage à l'heure. Pour concevoir et tester la méthode, nous avons construit une simulation qui \textbf{conserve les validations réelles} et invente le reste de façon contrôlée.
+
+\subsection{Modèle génératif}
+Pour chaque station $s$, jour $d$ et créneau horaire $h$ (de 5\,h à 23\,h) :
+\begin{enumerate}
+\item \textbf{Validations horaires.} Les validations réelles du jour sont réparties par heure selon un profil type (pointes à 7--9\,h et 17--19\,h en semaine ; profil plus plat le samedi ; plus tardif le dimanche), avec un aléa.
+\item \textbf{Taux de fraude « vrai ».} $\tau_{s,h} = \tau_s + \delta_h$, où $\tau_s$ dépend de la ligne (busway plus exposé), de l'éloignement du centre, du statut de terminus, d'un effet propre à la station, et de dix « points noirs » tirés au hasard ; $\delta_h$ ajoute 2,5 points aux heures de pointe, 5 points en soirée (après 20\,h) et 2 points le week-end.
+\item \textbf{Voyageurs réellement montés.} $N = V / (1-\tau-e)$, avec $e = 3\,\%$ de voyageurs légitimes sans validation (agents, ayants droit).
+\item \textbf{Masse mesurée.} $M$ = somme des poids individuels (moyenne 70\,kg, écart-type 13\,kg) + erreur des capteurs (90\,kg par passage de rame) + erreur du modèle de flux montées/descentes (5\,\%).
+\end{enumerate}
+
+\subsection{Les fréquences de passage}
+Le nombre de passages par heure vient des fiches « Fréquences de passage » : par exemple, sur T1 en semaine, une rame toutes les 5\,min de 6\,h25 à 8\,h40 et de 15\,h à 17\,h, toutes les 15\,min après 21\,h15. Plus il y a de passages, plus l'erreur des capteurs s'accumule. Nous avons saisi les grilles de T1, T2 et BW1 ; T3 et T4 reprennent celle de T2 et BW2 celle de BW1 (fiches de même format), ce qui reste à affiner.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Paramètre} & \textbf{Valeur} \\
+\midrule
+Poids moyen réel d'un voyageur & 70 kg \\
+Écart-type des poids individuels & 13 kg \\
+Erreur des capteurs & 90 kg par passage \\
+Erreur du modèle de flux & 5 \% \\
+Part de voyageurs dispensés de validation & 3 \% \\
+Graine aléatoire & 2026 \\
+\bottomrule
+\end{tabular}
+\caption{Paramètres de la simulation (\texttt{data/simulated/parametres\_simulation.json}).}
+\end{table}
+
+Le taux de fraude « vrai » qui en résulte vaut 17,4\,\% sur l'ensemble du réseau.
+
+\section{Étape 4 : estimer la fraude comme le fera VAROS}
+
+\subsection{Estimateur}
+Le tableau de bord n'utilise que ce que VAROS aura en conditions réelles : les validations $V$ et la masse mesurée $M$. Pour un ensemble de créneaux (une station, une ligne, un jour, une plage horaire) :
+\[
+\hat N = \frac{M}{p_{\text{moy}}}, \qquad \hat F = \hat N\,(1-e) - V, \qquad \hat\tau = \frac{\hat F}{\hat N} = 1 - e - \frac{V}{\hat N}.
+\]
+
+\subsection{Intervalle de confiance à 90\,\%}
+La variance de $\hat N$ additionne trois sources indépendantes, créneau par créneau : poids individuels ($13^2\,\hat N$), capteurs ($90^2 \times$ passages) et modèle de flux ($(0{,}05\,M)^2$). On y ajoute l'incertitude de calibrage du poids moyen ($\pm 1{,}5$\,kg), qui est systématique : elle ne diminue pas quand on agrège. L'intervalle est $\hat\tau \pm 1{,}645\,\sigma_{\hat\tau}$.
+
+\subsection{Validation sur la simulation}
+Comme la simulation connaît la fraude « vraie », on peut mesurer la qualité de l'estimateur avec le bon poids moyen (70\,kg) :
+\begin{itemize}
+\item écart moyen entre taux estimé et taux vrai par station : \textbf{0,4 point} (au plus 3,5 points) ;
+\item corrélation entre taux estimés et vrais : \textbf{0,99} ;
+\item \textbf{8 des 10} stations au plus fort taux estimé figurent parmi les 10 plus fortes en réalité.
+\end{itemize}
+
+\subsection{Le paramètre critique : le poids moyen}
+\begin{table}[H]\centering\small
+\begin{tabular}{lccccc}
+\toprule
+Poids moyen supposé & 60 kg & 65 kg & \textbf{70 kg} & 75 kg & 80 kg \\
+\midrule
+Taux estimé (réseau) & 28,7 \% & 23,1 \% & \textbf{17,4 \%} & 11,7 \% & 6,0 \% \\
+\bottomrule
+\end{tabular}
+\caption{Sensibilité du taux estimé au poids moyen supposé (vrai simulé : 17,4 \%).}
+\end{table}
+Une erreur de 5\,kg sur le poids moyen déplace le taux d'environ 6 points, comme l'avait montré le rapport VAROS. Le calibrage par comptages manuels reste donc la priorité. En revanche, le \emph{classement} des stations est peu sensible à cette erreur, car elle les décale toutes dans le même sens : le ciblage des contrôles reste fiable même avec un poids moyen imparfait.
+
+\section{Le tableau de bord}
+
+\subsection{Choix du template}
+Nous avons écarté le style générique au profit d'un kit reconnu de la Figma Community, \textbf{Purity UI Dashboard} (Creative Tim) : barre latérale claire avec icônes en pastilles, cartes blanches aux coins très arrondis et ombres douces, carte d'en-tête en dégradé sombre pour l'information principale. Nous l'avons comparé à TailAdmin, Dashlab et Mint (également gratuits) : Purity UI se prête le mieux à une carte imposante entourée d'indicateurs, et son dégradé se transpose naturellement aux couleurs VAROS.
+
+La mise en page a été reprise et recolorée avec la charte du rapport : bleu nuit \textcolor{navy}{\textbf{\#0E2A47}} pour les fonds et le texte, sarcelle \textcolor{teal}{\textbf{\#1E9AA8}} et \textcolor{teal2}{\textbf{\#61B8C2}} pour les accents, et un rouge \textcolor{rouge}{\textbf{\#E0393E}} réservé à la fraude. Polices : Montserrat (titres) et DM Sans (texte), comme dans le pitch.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/dashboard-carte.png}
+\caption{Carte des zones à risque, alertes prioritaires et fiche de la station sélectionnée (ici Al Qods, BW1).}
+\end{figure}
+
+\subsection{Fonctionnalités}
+\begin{itemize}
+\item \textbf{Indicateurs} : taux de fraude estimé avec son intervalle, voyageurs estimés, fraudeurs estimés, manque à gagner (borne haute au tarif du ticket unitaire de 8\,DH).
+\item \textbf{Carte des zones à risque} : la carte officielle avec une bulle rouge par station. La taille indique le nombre de fraudeurs estimés, la couleur le taux. Les stations au-dessus d'un seuil réglable pulsent. Zoom à la molette, déplacement à la souris, infobulle au survol, détail au clic.
+\item \textbf{Alertes prioritaires} : les cinq stations aux plus nombreux fraudeurs, avec leur créneau le plus critique.
+\item \textbf{Fiche station} : taux estimé, intervalle, repère du taux « vrai » simulé, rang de risque, répartition réelle des titres validés, part des correspondances, événements billettiques suspects.
+\item \textbf{Filtres} : ligne, jour ou type de jour, plage horaire. Tout se recalcule instantanément.
+\item \textbf{Profil horaire} (voyageurs estimés, validations, taux) et \textbf{carte de chaleur} ligne × heure.
+\item \textbf{Classement} des 15 stations les plus à risque, par fraudeurs ou par taux.
+\item \textbf{Plan de contrôle} : pour $k$ équipes par créneau, on affecte chaque heure les équipes aux $k$ stations où l'on attend le plus de fraudeurs. Avec 4 équipes en semaine, le plan expose environ 4 fois plus de fraudeurs qu'une affectation au hasard.
+\item \textbf{Calibrage} : un curseur fait varier le poids moyen de 60 à 80\,kg ; toutes les vues se mettent à jour et la courbe de sensibilité montre l'écart au taux « vrai ».
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/dashboard-horaire-classement.png}
+\caption{Profil horaire de la station sélectionnée, carte de chaleur ligne × heure, classement et plan de contrôle.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/dashboard-plan-calibrage.png}
+\caption{Calibrage du poids moyen et rappel de la méthode.}
+\end{figure}
+
+\subsection{Architecture technique}
+Le tableau de bord est un \textbf{site statique} (HTML, CSS, JavaScript) sans serveur : il se publie gratuitement par GitHub Pages et s'ouvre dans n'importe quel navigateur. Les données sont exportées dans un seul fichier JSON (0,44\,Mo) contenant, pour chaque station, les grilles jour × heure de $V$, $M$ et du nombre de passages. Toute l'estimation est faite dans le navigateur, ce qui permet de changer le poids moyen en direct. Les graphiques utilisent Apache ECharts, embarqué dans le dépôt. La carte est affichée en SVG, avec les bulles superposées aux coordonnées calculées à l'étape 2.
+
+\section{Dépôt GitHub et reproduction}
+\begin{verbatim}
+varos-dashboard/
+  scripts/01_nettoyage.py          rapport Excel -> data/processed
+  scripts/02_positions_stations.py positions sur la carte
+  scripts/03_simulation.py         pesées et fraude simulées
+  scripts/04_export_dashboard.py   docs/data/varos.json
+  scripts/outils/detection_points_carte.py
+  data/raw/        (fichier RATP Dev, non publié)
+  data/processed/  data/simulated/
+  docs/            le site (index.html, app.js, style.css)
+  rapport/         ce document (LaTeX)
+\end{verbatim}
+Pour tout régénérer : installer les dépendances (\texttt{pip install -r requirements.txt}), déposer le rapport Excel dans \texttt{data/raw/}, lancer les quatre scripts dans l'ordre, puis ouvrir \texttt{docs/index.html} via un petit serveur local.
+
+\textbf{Confidentialité.} Le fichier Excel brut de RATP Dev n'est pas publié (il est exclu par \texttt{.gitignore}). Le dépôt contient en revanche les validations agrégées par station et par jour, nécessaires au tableau de bord. Si RATP Dev ne souhaite pas qu'elles soient publiques, il suffit de passer le dépôt en privé ou de remplacer ces volumes par des volumes simulés.
+
+\textbf{Brancher les vraies pesées.} Il suffira de remplacer la colonne \texttt{masse\_montee\_kg} du fichier simulé par les masses mesurées, agrégées au même format, puis de relancer l'étape 4 : le tableau de bord n'a pas à changer.
+
+\section{Limites et suites}
+\begin{itemize}
+\item \textbf{La fraude est simulée.} Le prototype démontre la méthode et l'interface, pas le niveau réel de fraude.
+\item \textbf{Pas d'horodatage réel.} Les validations reçues sont journalières : la répartition horaire est un profil type. Il faut obtenir les validations horodatées par rame.
+\item \textbf{Occupation et montées.} La pesée donne la charge à bord ; passer aux montées demande un modèle de flux (matrice origine-destination) ou des comptages aux portes. La simulation résume cette étape par une erreur de 5\,\%.
+\item \textbf{Grilles de fréquences} : T3, T4 et BW2 reprennent provisoirement les grilles de T2 et BW1.
+\item \textbf{Calibrage} : le poids moyen de 70\,kg, l'erreur des capteurs et la part de voyageurs dispensés sont des hypothèses à valider avec RATP Dev et par des comptages manuels sur une ligne pilote (idéalement T1).
+\end{itemize}
+
+\end{document}

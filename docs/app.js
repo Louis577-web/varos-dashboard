@@ -259,7 +259,7 @@ function drawHeat(J, H) {
     xAxis: { type: "category", data: H.map((h) => D.heures[h] + "h"), ...AX, splitArea: { show: false } },
     yAxis: { type: "category", data: LIGNES, ...AX, inverse: true },
     visualMap: { min: 0.05, max: 0.35, calculable: true, orient: "horizontal", left: "center", bottom: 0, itemHeight: 160, itemWidth: 10,
-      inRange: { color: ["#c7e6e9", "#61b8c2", "#ff8a80", "#e0393e", "#8e0f14"] }, formatter: (v) => Math.round(v * 100) + " %", textStyle: { color: MUTED } },
+      inRange: { color: ["#f3f8f9", "#ffd6d2", "#ff8a80", "#e0393e", "#8e0f14"] }, formatter: (v) => Math.round(v * 100) + " %", textStyle: { color: MUTED } },
     series: [{ type: "heatmap", data, itemStyle: { borderColor: "#fff", borderWidth: 2, borderRadius: 4 }, emphasis: { itemStyle: { borderColor: NAVY } } }],
   }, true);
 }
@@ -317,7 +317,7 @@ function drawSens(J, H) {
     yAxis: { type: "value", ...AX, axisLabel: { ...AX.axisLabel, formatter: (v) => Math.round(v * 100) + " %" } },
     series: [
       { name: "IC 90 % bas", type: "line", data: vals.map((v) => v.lo), lineStyle: { opacity: 0 }, symbol: "none", stack: "ic", silent: true },
-      { name: "Intervalle 90 %", type: "line", data: vals.map((v) => v.hi - v.lo), lineStyle: { opacity: 0 }, symbol: "none", stack: "ic", areaStyle: { color: "rgba(97,184,194,.25)" }, silent: true, tooltip: { show: false } },
+      { name: "Intervalle 90 %", type: "line", data: vals.map((v) => v.hi - v.lo), lineStyle: { opacity: 0 }, symbol: "none", stack: "ic", areaStyle: { color: "rgba(97,184,194,.25)" }, itemStyle: { color: "rgba(97,184,194,.5)" }, silent: true, tooltip: { show: false } },
       { name: "Taux estimé", type: "line", data: vals.map((v) => v.tau), itemStyle: { color: TEAL }, lineStyle: { width: 3 }, symbolSize: 5,
         markPoint: { symbol: "pin", symbolSize: 44, itemStyle: { color: RED }, label: { formatter: (p) => Math.round(p.value * 100) + "%", fontSize: 11 },
           data: [{ coord: [ps.indexOf(Math.round(state.poids)), agrege(src, J, H, Math.round(state.poids)).tau], value: agrege(src, J, H, Math.round(state.poids)).tau }] } },
