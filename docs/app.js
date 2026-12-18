@@ -176,7 +176,7 @@ function drawMap() {
 
 /* ---------- Graphiques ---------- */
 function initCharts() {
-  ["chartProduits", "chartHoraire", "chartHeat", "chartPlan", "chartSens"].forEach((id) => (charts[id] = echarts.init(document.getElementById(id))));
+  ["chartProduits", "chartHoraire", "chartHeat", "chartPlan", "chartSens"].forEach((id) => (charts[id] = echarts.init(document.getElementById(id), null, { renderer: "svg" })));
   window.addEventListener("resize", () => Object.values(charts).forEach((c) => c.resize()));
 }
 const AX = { axisLine: { lineStyle: { color: "#cfdbe2" } }, axisLabel: { color: MUTED, fontFamily: "DM Sans" }, splitLine: { lineStyle: { color: "#eef2f5" } } };
