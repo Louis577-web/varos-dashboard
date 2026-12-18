@@ -235,38 +235,45 @@ Une erreur de 5\,kg sur le poids moyen déplace le taux d'environ 6 points, comm
 Nous avons écarté le style générique au profit d'un kit reconnu de la Figma Community, \textbf{Purity UI Dashboard} (Creative Tim) : barre latérale claire avec icônes en pastilles, cartes blanches aux coins très arrondis et ombres douces, carte d'en-tête en dégradé sombre pour l'information principale. Nous l'avons comparé à TailAdmin, Dashlab et Mint (également gratuits) : Purity UI se prête le mieux à une carte imposante entourée d'indicateurs, et son dégradé se transpose naturellement aux couleurs VAROS.
 
 La mise en page a été reprise et recolorée avec la charte du rapport : bleu nuit \textcolor{navy}{\textbf{\#0E2A47}} pour les fonds et le texte, sarcelle \textcolor{teal}{\textbf{\#1E9AA8}} et \textcolor{teal2}{\textbf{\#61B8C2}} pour les accents, et un rouge \textcolor{rouge}{\textbf{\#E0393E}} réservé à la fraude. Polices : Montserrat (titres) et DM Sans (texte), comme dans le pitch.
+\subsection{Organisation en cinq pages}
+Pour aérer l'affichage, le tableau de bord est découpé en cinq pages, accessibles depuis la barre latérale (ou le menu sur téléphone). Les filtres communs restent en haut de chaque page : scénario de fraude simulée (bas 5\,\%, central 10\,\%, haut 16\,\%), ligne, jour ou type de jour, créneau horaire. Chaque graphique est accompagné d'un encadré « Comment lire » qui explique ce qu'il montre et comment l'interpréter.
 
-\begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{figures/dashboard-carte.png}
-\caption{Carte des zones à risque, alertes prioritaires et fiche de la station sélectionnée (ici Al Qods, BW1).}
-\end{figure}
-
-\subsection{Fonctionnalités}
 \begin{itemize}
-\item \textbf{Scénario} : bas (5\,\%), central (10\,\%) ou haut (16\,\%). L'échelle de couleur et le seuil d'alerte s'adaptent au scénario.
-\item \textbf{Indicateurs par jour} : taux de fraude estimé avec son intervalle, voyageurs estimés, voyages frauduleux estimés, manque à gagner (borne haute au tarif du ticket unitaire de 8\,DH).
-\item \textbf{Carte des zones à risque} : la carte officielle avec une bulle rouge par station. La taille indique le nombre de voyages frauduleux estimés, la couleur le taux. Les stations au-dessus d'un seuil réglable pulsent. Zoom à la molette, déplacement à la souris, infobulle au survol, détail au clic.
-\item \textbf{Alertes prioritaires} : les cinq stations aux plus nombreux voyages frauduleux, avec leur créneau le plus critique.
-\item \textbf{Fiche station} : taux estimé, intervalle, repère du taux « vrai » simulé, rang de risque, répartition réelle des titres validés, part des correspondances, événements billettiques suspects.
-\item \textbf{Filtres} : ligne, jour ou type de jour, plage horaire. Tout se recalcule instantanément.
-\item \textbf{Profil horaire} (voyageurs estimés, validations, taux) et \textbf{carte de chaleur} ligne × heure.
-\item \textbf{Classement} des 15 stations les plus à risque, par voyages frauduleux par jour ou par taux.
-\item \textbf{Plan de contrôle} : pour $k$ équipes par créneau, on affecte chaque heure les équipes aux $k$ stations où l'on attend le plus de voyages frauduleux. Avec 4 équipes en semaine (scénario central), les équipes sont placées là où passent environ 4,7 fois plus de voyages frauduleux qu'avec une affectation au hasard.
-\item \textbf{Calibrage} : un curseur fait varier le poids moyen de 60 à 80\,kg ; toutes les vues se mettent à jour et la courbe de sensibilité montre l'écart au taux « vrai ».
+\item \textbf{Vue d'ensemble} : quatre indicateurs par jour (taux estimé et son intervalle, voyageurs estimés, voyages frauduleux, manque à gagner en borne haute au tarif de 8\,DH), la carte des zones à risque et les cinq alertes prioritaires.
+\item \textbf{Fiche station} : choix d'une station, taux estimé comparé au taux « vrai » simulé, chiffres clés, titres validés (données réelles), profil horaire et évolution jour par jour avec l'intervalle à 90\,\%.
+\item \textbf{Analyses} : profil horaire du réseau ou d'une ligne, carte de chaleur ligne × heure et classement des 15 stations les plus à risque.
+\item \textbf{Plan de contrôle} : affectation de $k$ équipes, heure par heure, aux stations où l'on attend le plus de voyages frauduleux. Avec 4 équipes en semaine (scénario central), les équipes sont placées là où passent environ 4,6 fois plus de voyages frauduleux qu'avec une affectation au hasard.
+\item \textbf{Méthode \& calibrage} : curseur du poids moyen (60 à 80\,kg) qui recalcule tout le tableau de bord, courbe de sensibilité, étapes de la méthode, scénarios et sources.
 \end{itemize}
 
-\begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{figures/dashboard-horaire-classement.png}
-\caption{Profil horaire de la station sélectionnée, carte de chaleur ligne × heure, classement et plan de contrôle.}
-\end{figure}
+\textbf{Carte des zones à risque.} Chaque station est une bulle posée sur la carte officielle. Sa taille est proportionnelle au nombre de voyages frauduleux estimés par jour ; sa couleur indique le taux, du rose pâle au rouge sombre. L'échelle de couleur et le seuil d'alerte s'adaptent au scénario choisi, et les stations au-dessus du seuil pulsent. Un clic ouvre une fiche rapide avec un lien vers la fiche détaillée.
+
+\textbf{Animations et adaptation aux écrans.} Les pages apparaissent en fondu, les cartes s'affichent l'une après l'autre, les indicateurs défilent jusqu'à leur valeur et les bulles « poussent » sur la carte. Sur tablette et téléphone, la barre latérale devient un menu, les filtres se replient derrière un bouton et les grilles passent sur une colonne.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{figures/dashboard-plan-calibrage.png}
-\caption{Calibrage du poids moyen et rappel de la méthode.}
+\includegraphics[width=\textwidth]{figures/page-apercu.png}
+\caption{Page « Vue d'ensemble » : indicateurs, carte des zones à risque avec la fiche rapide d'Al Qods, alertes.}
 \end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/page-station.png}
+\caption{Page « Fiche station » (Al Qods, BW1).}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/page-analyses.png}
+\caption{Page « Analyses » : profil horaire, carte de chaleur et classement.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/page-plan.png}
+\caption{Page « Plan de contrôle ».}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/page-methode.png}
+\caption{Page « Méthode \& calibrage ».}
+\end{figure}
+
 
 \subsection{Architecture technique}
-Le tableau de bord est un \textbf{site statique} (HTML, CSS, JavaScript) sans serveur : il se publie gratuitement par GitHub Pages et s'ouvre dans n'importe quel navigateur. Les données sont exportées dans un seul fichier JSON (0,44\,Mo) contenant, pour chaque station, les grilles jour × heure de $V$, $M$ et du nombre de passages. Toute l'estimation est faite dans le navigateur, ce qui permet de changer le poids moyen en direct. Les graphiques utilisent Apache ECharts, embarqué dans le dépôt. La carte est affichée en SVG, avec les bulles superposées aux coordonnées calculées à l'étape 2.
+Le tableau de bord est un \textbf{site statique} (HTML, CSS, JavaScript) sans serveur, dont les cinq pages sont gérées par un petit routeur côté navigateur (adresses \texttt{\#/apercu}, \texttt{\#/station}…) : il se publie gratuitement par GitHub Pages et s'ouvre dans n'importe quel navigateur. Les données sont exportées dans un seul fichier JSON (0,85\,Mo) contenant, pour chaque station, les grilles jour × heure de $V$, du nombre de passages et, pour chacun des trois scénarios, de $M$. Toute l'estimation est faite dans le navigateur, ce qui permet de changer le poids moyen en direct. Les graphiques utilisent Apache ECharts, embarqué dans le dépôt. La carte est affichée en SVG, avec les bulles superposées aux coordonnées calculées à l'étape 2.
 
 \section{Dépôt GitHub et reproduction}
 \begin{verbatim}
