@@ -40,7 +40,7 @@ main{flex:1;min-width:0;padding:22px 26px 30px 8px}
 .crumb b{color:var(--navy)}
 .topbar h1{font-size:22px;margin-top:4px}
 .filters{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
-.chips{display:flex;gap:6px;background:#fff;padding:5px;border-radius:14px;box-shadow:var(--shadow)}
+.chips{display:flex;gap:4px;background:#fff;padding:5px;border-radius:14px;box-shadow:var(--shadow)}
 .chip{border:0;background:transparent;padding:7px 11px;border-radius:10px;font:700 12px Montserrat;color:var(--muted);cursor:pointer;display:flex;gap:6px;align-items:center}
 .chip .dot{width:8px;height:8px;border-radius:50%}
 .chip.on{background:var(--navy);color:#fff}

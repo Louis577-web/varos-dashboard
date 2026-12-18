@@ -3,7 +3,8 @@
 Ce qui est RÉEL : les validations V par station et par jour (rapport RATP Dev).
 Ce qui est SIMULÉ (en attendant les données de pesée) :
   - la répartition horaire des validations (profil type semaine / samedi / dimanche) ;
-  - le taux de fraude « vrai » tau par station x heure (modèle de risque ci-dessous) ;
+  - le taux de fraude « vrai » tau par station x heure, selon 3 scénarios calés sur des
+    taux publiés (bas 5 %, central 10 %, haut 16 %) ;
   - la masse des voyageurs montés M, telle que la mesureraient les capteurs de charge.
 
 Modèle génératif, pour une station s, un jour d, une heure h :
@@ -71,60 +72,74 @@ def type_jour(d):
     wd = pd.Timestamp(d).weekday()
     return "dimanche" if wd == 6 else "samedi" if wd == 5 else "semaine"
 
-def taux_vrai(st):
-    """Taux de fraude « vrai » simulé par station (avant effet horaire)."""
-    base = {"T1": 0.11, "T2": 0.13, "T3": 0.10, "T4": 0.12, "BW1": 0.16, "BW2": 0.18}
-    t = st["ligne"].map(base).to_numpy().copy()
-    # périphérie (loin du centre de la carte) : plus de fraude
-    cx, cy = 1850, 450
-    dist = np.hypot(st["x"] - cx, st["y"] - cy) / 1500
-    t += 0.05 * np.clip(dist, 0, 1.3)
-    t += 0.03 * st["terminus"].astype(float)          # terminus : montée sans contrôle à quai
-    t += RNG.normal(0, 0.025, len(st))                  # effet station inexpliqué
-    # quelques « points noirs » marqués
-    noirs = RNG.choice(len(st), 10, replace=False)
-    t[noirs] += RNG.uniform(0.06, 0.12, 10)
-    return np.clip(t, 0.03, 0.40)
+# Scénarios de fraude (taux moyen réseau visé, pondéré par les voyages).
+# Repères publiés : Île-de-France Mobilités, 8 % en moyenne tous modes ; tramway RATP
+# 16 % de « fraude dure » en 2023 (+ 9,7 % de défaut de validation) ; métro/RER ~5 %.
+# Aucun chiffre public pour Casablanca (Casa Transports a lancé des études en 2023).
+SCENARIOS = {"bas": 0.05, "central": 0.10, "haut": 0.16}
 
-def effet_heure(h, tj):
-    e = np.zeros(len(h))
-    e += np.where(np.isin(h, [7, 8, 17, 18]), 0.025, 0)   # foule : fraude plus facile
-    e += np.where(h >= 20, 0.05, 0)                         # soirée : peu de contrôles
-    e += np.where(h <= 5, 0.03, 0)
-    e += 0.02 if tj != "semaine" else 0
-    return e
+def risque_relatif(st):
+    """Risque relatif de fraude par station (moyenne ~1), avant effet horaire."""
+    base = {"T1": 0.9, "T2": 1.0, "T3": 0.85, "T4": 0.95, "BW1": 1.25, "BW2": 1.35}  # busway : quais ouverts
+    r = st["ligne"].map(base).to_numpy().copy()
+    cx, cy = 1850, 450                                        # centre-ville sur la carte
+    dist = np.hypot(st["x"] - cx, st["y"] - cy) / 1500
+    r *= 1 + 0.35 * np.clip(dist, 0, 1.3)                     # périphérie : moins de contrôles
+    r *= np.where(st["terminus"], 1.2, 1.0)                    # terminus
+    r *= np.exp(RNG.normal(0, 0.2, len(st)))                   # effet propre à la station
+    noirs = RNG.choice(len(st), 10, replace=False)             # quelques « points noirs »
+    r[noirs] *= RNG.uniform(1.5, 2.0, 10)
+    return r
+
+def multiplicateur_heure(h, tj):
+    m = np.ones(len(h))
+    m *= np.where(np.isin(h, [7, 8, 17, 18]), 1.15, 1)        # foule : fraude plus facile
+    m *= np.where(h >= 20, 1.35, 1)                            # soirée : peu de contrôles
+    m *= np.where(h <= 5, 1.2, 1)
+    return m * (1.1 if tj != "semaine" else 1.0)
 
 def main():
     st = pd.read_csv(ROOT / "data/processed/stations.csv")
     sj = pd.read_csv(ROOT / "data/processed/validations_station_jour.csv")
-    st["tau_station"] = taux_vrai(st)
-    rows = []
+    st["risque"] = risque_relatif(st)
     H = np.array(HEURES)
+    # 1) répartition horaire des validations réelles (commune aux 3 scénarios)
+    cells = []
     for _, s in st.iterrows():
         for _, r in sj[sj.code == s.code].iterrows():
             tj = type_jour(r.jour)
-            # répartition horaire des validations réelles (multinomiale autour du profil)
-            p = RNG.dirichlet(PROFIL[tj] * 400)
-            V = RNG.multinomial(int(r.total), p)
-            tau = np.clip(s.tau_station + effet_heure(H, tj) + RNG.normal(0, 0.01, len(H)), 0.01, 0.6)
-            N = V / (1 - tau - PART_EXEMPTS)
-            N = RNG.poisson(N)
-            passages = 2 * 60 / np.array(FREQ[s.ligne][tj])          # deux sens
-            masse = RNG.normal(N * POIDS_MOYEN, POIDS_SD * np.sqrt(np.maximum(N, 1)))
-            masse += RNG.normal(0, SIGMA_CAPTEUR * np.sqrt(passages))
-            masse *= 1 + RNG.normal(0, ERREUR_FLUX, len(H))
+            V = RNG.multinomial(int(r.total), RNG.dirichlet(PROFIL[tj] * 400))
+            cells.append((s, r.jour, tj, V, s.risque * multiplicateur_heure(H, tj)))
+    # 2) pour chaque scénario, facteur d'échelle tel que le taux réseau = cible
+    out = {}
+    for nom, cible in SCENARIOS.items():
+        k = cible
+        for _ in range(30):                                     # point fixe sur le taux pondéré
+            F = sum((V * np.minimum(k * rr, 0.6) / (1 - np.minimum(k * rr, 0.6) - PART_EXEMPTS)).sum() for _, _, _, V, rr in cells)
+            N = sum((V / (1 - np.minimum(k * rr, 0.6) - PART_EXEMPTS)).sum() for _, _, _, V, rr in cells)
+            k *= cible / (F / N)
+        rng = np.random.default_rng({"bas": 1, "central": 2, "haut": 3}[nom])
+        rows = []
+        for s, jour, tj, V, rr in cells:
+            tau = np.clip(k * rr * np.exp(rng.normal(0, 0.05, len(H))), 0.002, 0.6)
+            N = rng.poisson(V / (1 - tau - PART_EXEMPTS))
+            passages = 2 * 60 / np.array(FREQ[s.ligne][tj])
+            masse = rng.normal(N * POIDS_MOYEN, POIDS_SD * np.sqrt(np.maximum(N, 1)))
+            masse += rng.normal(0, SIGMA_CAPTEUR * np.sqrt(passages))
+            masse *= 1 + rng.normal(0, ERREUR_FLUX, len(H))
             for i, h in enumerate(H):
-                rows.append((s.code, r.jour, tj, int(h), int(V[i]), int(N[i]), round(float(masse[i]), 1),
+                rows.append((s.code, jour, tj, int(h), int(V[i]), int(N[i]), round(float(masse[i]), 1),
                              round(float(passages[i]), 1), round(float(tau[i]), 4)))
-    sim = pd.DataFrame(rows, columns=["code", "jour", "type_jour", "heure", "validations", "voyageurs_vrais",
-                                      "masse_montee_kg", "passages", "taux_fraude_vrai"])
-    sim.to_csv(ROOT / "data/simulated/simulation_station_jour_heure.csv", index=False)
-    st[["code", "tau_station"]].to_csv(ROOT / "data/simulated/taux_vrai_station.csv", index=False)
-    vrai = 1 - (sim.validations.sum() / sim.voyageurs_vrais.sum()) - PART_EXEMPTS
-    print(f"{len(sim)} lignes simulées ; taux de fraude vrai réseau = {vrai:.1%}")
+        sim = pd.DataFrame(rows, columns=["code", "jour", "type_jour", "heure", "validations", "voyageurs_vrais",
+                                          "masse_montee_kg", "passages", "taux_fraude_vrai"])
+        sim.to_csv(ROOT / f"data/simulated/simulation_{nom}.csv", index=False)
+        vrai = 1 - sim.validations.sum() / sim.voyageurs_vrais.sum() - PART_EXEMPTS
+        nfr = (sim.voyageurs_vrais * (1 - PART_EXEMPTS) - sim.validations).sum() / sim.jour.nunique()
+        print(f"scénario {nom:8s}: taux vrai réseau {vrai:.1%}, {nfr:,.0f} voyages non payés / jour".replace(",", " "))
+    st[["code", "risque"]].to_csv(ROOT / "data/simulated/risque_relatif_station.csv", index=False)
     json.dump({"poids_moyen": POIDS_MOYEN, "poids_sd": POIDS_SD, "sigma_capteur": SIGMA_CAPTEUR,
-               "erreur_flux": ERREUR_FLUX, "part_exempts": PART_EXEMPTS, "heures": HEURES},
-              open(ROOT / "data/simulated/parametres_simulation.json", "w"), indent=2)
+               "erreur_flux": ERREUR_FLUX, "part_exempts": PART_EXEMPTS, "heures": HEURES,
+               "scenarios": SCENARIOS}, open(ROOT / "data/simulated/parametres_simulation.json", "w"), indent=2)
 
 if __name__ == "__main__":
     main()

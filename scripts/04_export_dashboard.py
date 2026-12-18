@@ -15,16 +15,17 @@ def main():
     sp = pd.read_csv(ROOT / "data/processed/validations_station_produit.csv")
     ev = pd.read_csv(ROOT / "data/processed/evenements_billettique.csv")
     sj = pd.read_csv(ROOT / "data/processed/validations_station_jour.csv")
-    sim = pd.read_csv(ROOT / "data/simulated/simulation_station_jour_heure.csv")
     par = json.load(open(ROOT / "data/simulated/parametres_simulation.json"))
-    tv = pd.read_csv(ROOT / "data/simulated/taux_vrai_station.csv").set_index("code")["tau_station"]
+    sims = {k: pd.read_csv(ROOT / f"data/simulated/simulation_{k}.csv") for k in par["scenarios"]}
+    sim = sims["central"]
 
     jours = sorted(sim.jour.unique())
     heures = sorted(sim.heure.unique())
     stations = []
     for _, s in st.iterrows():
-        sub = sim[sim.code == s.code].set_index(["jour", "heure"]).sort_index()
-        grid = lambda col, f=int: [[f(sub.loc[(j, h), col]) for h in heures] for j in jours]
+        subs = {k: d[d.code == s.code].set_index(["jour", "heure"]).sort_index() for k, d in sims.items()}
+        sub = subs["central"]
+        grid = lambda col, f=int, sub=sub: [[f(sub.loc[(j, h), col]) for h in heures] for j in jours]
         prod = sp[sp.code == s.code].set_index("famille")["n"].astype(int).to_dict()
         corr = sj[sj.code == s.code][["premiere_montee", "correspondance"]].sum()
         stations.append({
@@ -32,9 +33,9 @@ def main():
             "x": int(s.x), "y": int(s.y), "terminus": bool(s.terminus),
             "produits": prod, "premieres": int(corr.premiere_montee), "correspondances": int(corr.correspondance),
             "evenements": int(ev[ev.code == s.code].n.sum()),
-            "V": grid("validations"), "M": grid("masse_montee_kg", lambda v: round(float(v))),
-            "P": grid("passages", float), "tauVrai": round(float(tv[s.code]), 4),
-            "Nvrai": grid("voyageurs_vrais"),
+            "V": grid("validations"), "P": grid("passages", float),
+            "M": {k: grid("masse_montee_kg", lambda v: round(float(v)), sb) for k, sb in subs.items()},
+            "Nvrai": {k: grid("voyageurs_vrais", int, sb) for k, sb in subs.items()},
         })
     out = {"jours": jours, "typeJour": [sim[sim.jour == j].type_jour.iloc[0] for j in jours],
            "heures": [int(h) for h in heures], "params": par, "stations": stations}

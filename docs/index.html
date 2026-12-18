@@ -39,7 +39,12 @@
       <h1>Fraude estimée par station</h1>
     </div>
     <div class="filters">
-      <div class="chips" id="chipsLigne"></div>
+      <label class="field">Scénario de fraude simulée
+        <div class="chips" id="chipsScenario"></div>
+      </label>
+      <label class="field">Ligne
+        <div class="chips" id="chipsLigne"></div>
+      </label>
       <label class="field">Jour
         <select id="selJour"></select>
       </label>
@@ -51,15 +56,15 @@
 
   <section class="kpis">
     <div class="card kpi"><div><div class="kpi-label">Taux de fraude estimé</div><div class="kpi-val" id="kTaux">–</div><div class="kpi-sub" id="kTauxIC">–</div></div><div class="kpi-ico teal">%</div></div>
-    <div class="card kpi"><div><div class="kpi-label">Voyageurs estimés (pesée)</div><div class="kpi-val" id="kVoy">–</div><div class="kpi-sub" id="kVal">–</div></div><div class="kpi-ico teal">⚖</div></div>
-    <div class="card kpi"><div><div class="kpi-label">Fraudeurs estimés</div><div class="kpi-val" id="kFr">–</div><div class="kpi-sub" id="kFrSub">–</div></div><div class="kpi-ico red">!</div></div>
-    <div class="card kpi"><div><div class="kpi-label">Manque à gagner (borne haute)</div><div class="kpi-val" id="kDH">–</div><div class="kpi-sub">au tarif unitaire de 8 DH</div></div><div class="kpi-ico navy">DH</div></div>
+    <div class="card kpi"><div><div class="kpi-label">Voyageurs estimés / jour (pesée)</div><div class="kpi-val" id="kVoy">–</div><div class="kpi-sub" id="kVal">–</div></div><div class="kpi-ico teal">⚖</div></div>
+    <div class="card kpi"><div><div class="kpi-label">Voyages frauduleux estimés / jour</div><div class="kpi-val" id="kFr">–</div><div class="kpi-sub" id="kFrSub">–</div></div><div class="kpi-ico red">!</div></div>
+    <div class="card kpi"><div><div class="kpi-label">Manque à gagner / jour (borne haute)</div><div class="kpi-val" id="kDH">–</div><div class="kpi-sub">au tarif unitaire de 8 DH</div></div><div class="kpi-ico navy">DH</div></div>
   </section>
 
   <section class="grid-main" id="reseau">
     <div class="card map-card">
       <div class="card-head">
-        <div><h3>Carte des zones à risque</h3><p class="muted">Bulle = station · taille = fraudeurs estimés · couleur = taux estimé · les bulles qui pulsent dépassent le seuil. Molette pour zoomer, glisser pour déplacer, clic pour le détail.</p></div>
+        <div><h3>Carte des zones à risque</h3><p class="muted">Bulle = station · taille = voyages frauduleux estimés · couleur = taux estimé · les bulles qui pulsent dépassent le seuil. Molette pour zoomer, glisser pour déplacer, clic pour le détail.</p></div>
         <div class="map-tools">
           <label class="toggle"><input type="checkbox" id="onlyRisk"> Seulement taux ≥ <b id="seuilLbl">20</b> %</label>
           <input type="range" id="seuil" min="5" max="35" value="20">
@@ -72,10 +77,10 @@
         <div class="legend">
           <div class="legend-title">Taux estimé</div>
           <div class="legend-bar"></div>
-          <div class="legend-ticks"><span>≤ 8 %</span><span>15 %</span><span>22 %</span><span>30 %+</span></div>
+          <div class="legend-ticks" id="legTicks"></div>
         </div>
       </div>
-      <div class="alerts-head"><h4>Alertes prioritaires</h4><span class="muted small">5 stations au plus grand nombre de fraudeurs estimés, avec le créneau le plus critique</span></div>
+      <div class="alerts-head"><h4>Alertes prioritaires</h4><span class="muted small">5 stations au plus grand nombre de voyages frauduleux estimés, avec le créneau le plus critique</span></div>
       <div class="alerts" id="alerts"></div>
     </div>
 
@@ -89,9 +94,9 @@
         <div class="hero-legend"><span>0 %</span><span id="sVrai">vrai simulé : –</span><span>40 %</span></div>
       </div>
       <div class="station-stats">
-        <div><div class="stat-v" id="sV">–</div><div class="stat-l">validations réelles</div></div>
-        <div><div class="stat-v" id="sN">–</div><div class="stat-l">voyageurs estimés</div></div>
-        <div><div class="stat-v" id="sF">–</div><div class="stat-l">fraudeurs estimés</div></div>
+        <div><div class="stat-v" id="sV">–</div><div class="stat-l">validations réelles / jour</div></div>
+        <div><div class="stat-v" id="sN">–</div><div class="stat-l">voyageurs estimés / jour</div></div>
+        <div><div class="stat-v" id="sF">–</div><div class="stat-l">voyages frauduleux / jour</div></div>
         <div><div class="stat-v" id="sRang">–</div><div class="stat-l">rang de risque</div></div>
       </div>
       <div class="mini-title">Titres validés (données réelles)</div>
@@ -114,12 +119,12 @@
 
   <section class="grid-2" id="classement">
     <div class="card">
-      <div class="card-head"><div><h3>Stations les plus à risque</h3><p class="muted">Classées par nombre de fraudeurs estimés (volume × taux).</p></div>
-        <select id="triPar" class="select-sm"><option value="F">Fraudeurs estimés</option><option value="tau">Taux estimé</option></select></div>
-      <div class="table-wrap"><table id="tblTop"><thead><tr><th>#</th><th>Station</th><th>Ligne</th><th class="r">Taux</th><th class="r">IC 90 %</th><th class="r">Fraudeurs</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="card-head"><div><h3>Stations les plus à risque</h3><p class="muted">Classées par voyages frauduleux estimés par jour (volume × taux).</p></div>
+        <select id="triPar" class="select-sm"><option value="F">Fraudes / jour</option><option value="tau">Taux estimé</option></select></div>
+      <div class="table-wrap"><table id="tblTop"><thead><tr><th>#</th><th>Station</th><th>Ligne</th><th class="r">Taux</th><th class="r">IC 90 %</th><th class="r">Fraudes / j</th><th></th></tr></thead><tbody></tbody></table></div>
     </div>
     <div class="card" id="plan">
-      <div class="card-head"><div><h3>Plan de contrôle recommandé</h3><p class="muted">Affectation des équipes aux créneaux station × heure où l'on attend le plus de fraudeurs, sur un jour type.</p></div></div>
+      <div class="card-head"><div><h3>Plan de contrôle recommandé</h3><p class="muted">Affectation des équipes aux créneaux station × heure où l'on attend le plus de voyages frauduleux, sur un jour type.</p></div></div>
       <div class="plan-ctrl">
         <label>Équipes disponibles par créneau <b id="eqLbl">4</b><input type="range" id="equipes" min="1" max="10" value="4"></label>
         <label>Jour type <select id="planJour" class="select-sm"><option value="semaine">Semaine</option><option value="samedi">Samedi</option><option value="dimanche">Dimanche</option></select></label>
@@ -144,11 +149,11 @@
       <ol class="steps">
         <li><b>Peser.</b> Les capteurs de charge donnent la variation de masse de la rame à chaque arrêt ; le modèle de flux en déduit la masse des voyageurs montés, <i>M</i>.</li>
         <li><b>Estimer.</b> Voyageurs montés <i>N̂ = M / p<sub>moy</sub></i>, avec <i>p<sub>moy</sub></i> le poids moyen supposé.</li>
-        <li><b>Comparer.</b> Fraudeurs <i>F̂ = N̂ − V − e·N̂</i>, où <i>V</i> = validations (1<sup>res</sup> montées + correspondances) et <i>e</i> = 3 % de voyageurs dispensés.</li>
+        <li><b>Comparer.</b> Voyages frauduleux <i>F̂ = N̂ − V − e·N̂</i>, où <i>V</i> = validations (1<sup>res</sup> montées + correspondances) et <i>e</i> = 3 % de voyageurs dispensés.</li>
         <li><b>Encadrer.</b> L'intervalle à 90 % combine la variabilité des poids (σ = 13 kg), l'erreur capteur (90 kg par passage), l'erreur du modèle de flux (5 %) et l'incertitude résiduelle du calibrage du poids moyen (± 1,5 kg), qui domine à l'échelle d'une ligne.</li>
-        <li><b>Cibler.</b> Les créneaux station × heure au plus grand nombre de fraudeurs attendus reçoivent les équipes.</li>
+        <li><b>Cibler.</b> Les créneaux station × heure au plus grand nombre de voyages frauduleux attendus reçoivent les équipes.</li>
       </ol>
-      <div class="warn">Les volumes de validations sont réels. Les pesées, la répartition horaire et la fraude sont <b>simulées</b> : les taux affichés ne décrivent pas la fraude réelle du réseau.</div>
+      <div class="warn">Les volumes de validations sont réels. Les pesées, la répartition horaire et la fraude sont <b>simulées</b> : les taux affichés ne décrivent pas la fraude réelle du réseau. Trois scénarios encadrent les taux publiés ailleurs : <b>5 %</b> (métro/RER parisien), <b>10 %</b> (ordre de grandeur des réseaux urbains, Île-de-France : 8 % en moyenne), <b>16 %</b> (tramway RATP en 2023). Un « voyage frauduleux » est un trajet sans validation, pas une personne distincte.</div>
     </div>
   </section>
   <footer>VAROS · Projet innovation École Centrale Casablanca × RATP Dev Casablanca · prototype sur données simulées · carte réseau © RATP Dev Casablanca</footer>

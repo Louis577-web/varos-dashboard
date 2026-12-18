@@ -10,12 +10,12 @@ const JOURS_COURTS = ["Di", "Lu", "Ma", "Me", "Je", "Ve", "Sa"];
 const fmt = (n) => Math.round(n).toLocaleString("fr-FR");
 const pct = (x, d = 1) => (100 * x).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }) + " %";
 
-const state = { ligne: "all", jour: "all", hMin: 5, hMax: 22, poids: 70, sel: null, seuil: 0.2, onlyRisk: false, tri: "F", equipes: 4, planJour: "semaine" };
+const state = { scenario: "central", ligne: "all", jour: "all", hMin: 5, hMax: 22, poids: 70, sel: null, seuil: 0.2, onlyRisk: false, tri: "F", equipes: 4, planJour: "semaine" };
 let D, P, charts = {}, view = { x: 0, y: 0, w: MAP_W, h: MAP_H };
 
 fetch("data/varos.json").then((r) => r.json()).then((data) => {
   D = data; P = data.params;
-  initControls(); initMap(); initCharts(); update();
+  initControls(); setSeuil(); initMap(); initCharts(); update();
 });
 
 /* ---------- Estimation ---------- */
@@ -33,8 +33,8 @@ function heuresIdx() { return D.heures.map((h, i) => i).filter((i) => D.heures[i
 function agrege(stations, jours, heures, p = state.poids) {
   let V = 0, M = 0, varM = 0, Nv = 0;
   for (const s of stations) for (const j of jours) for (const h of heures) {
-    const m = s.M[j][h], v = s.V[j][h];
-    V += v; M += m; Nv += s.Nvrai[j][h];
+    const m = s.M[state.scenario][j][h], v = s.V[j][h];
+    V += v; M += m; Nv += s.Nvrai[state.scenario][j][h];
     const n = m / p;
     varM += P.poids_sd ** 2 * n + P.sigma_capteur ** 2 * s.P[j][h] + (P.erreur_flux * m) ** 2;
   }
@@ -54,6 +54,15 @@ function estime(V, M, varM, Nv, p = state.poids) {
 const stationsFiltrees = () => D.stations.filter((s) => state.ligne === "all" || s.ligne === state.ligne);
 
 /* ---------- Contrôles ---------- */
+function setSeuil() {
+  const c = D.params.scenarios[state.scenario];
+  state.seuil = Math.round(150 * c) / 100;   // seuil d'alerte : 1,5 x le taux moyen du scénario
+  const el = document.getElementById("seuil");
+  el.min = Math.round(50 * c); el.max = Math.round(300 * c); el.value = Math.round(state.seuil * 100);
+  document.getElementById("seuilLbl").textContent = el.value;
+  const t = [0.6, 1, 1.4, 1.9].map((k) => Math.round(k * c * 100) + " %");
+  document.getElementById("legTicks").innerHTML = `<span>≤ ${t[0]}</span><span>${t[1]}</span><span>${t[2]}</span><span>${t[3]}+</span>`;
+}
 function initControls() {
   const chips = document.getElementById("chipsLigne");
   const mk = (val, label, col) => {
@@ -64,6 +73,13 @@ function initControls() {
     chips.appendChild(b);
   };
   mk("all", "Réseau"); LIGNES.forEach((l) => mk(l, l, COUL[l]));
+  const sc = document.getElementById("chipsScenario");
+  [["bas", "Bas · 5 %"], ["central", "Central · 10 %"], ["haut", "Haut · 16 %"]].forEach(([v, t]) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (v === state.scenario ? " on" : ""); b.textContent = t;
+    b.onclick = () => { state.scenario = v; [...sc.children].forEach((c) => c.classList.remove("on")); b.classList.add("on"); setSeuil(); update(); };
+    sc.appendChild(b);
+  });
 
   const sj = document.getElementById("selJour");
   const opts = [["all", "Les 8 jours (1–8 déc.)"], ["semaine", "Jours de semaine"], ["weekend", "Week-end"]];
@@ -130,7 +146,8 @@ function zoom(f, cx = view.x + view.w / 2, cy = view.y + view.h / 2) {
 function applyView() { document.getElementById("map").setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`); }
 
 function couleurTaux(t) {
-  const stops = [[0.08, [255, 214, 210]], [0.15, [255, 138, 128]], [0.22, [224, 57, 62]], [0.30, [142, 15, 20]]];
+  const c = D.params.scenarios[state.scenario];   // échelle relative au scénario
+  const stops = [[0.6 * c, [255, 214, 210]], [c, [255, 138, 128]], [1.4 * c, [224, 57, 62]], [1.9 * c, [142, 15, 20]]];
   if (t <= stops[0][0]) return `rgb(${stops[0][1]})`;
   for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) {
     const [a, ca] = stops[i - 1], [b, cb] = stops[i], u = (t - a) / (b - a);
@@ -163,7 +180,7 @@ function drawMap() {
     c.setAttribute("class", "bubble" + (state.sel === s.code ? " sel" : ""));
     c.addEventListener("mousemove", (ev) => {
       const rr = wrap.getBoundingClientRect();
-      tip.innerHTML = `<b>${s.nom}</b> · ${s.ligne}<br>Taux estimé : <b>${pct(e.tau)}</b> <span style="opacity:.7">[${pct(e.lo)} ; ${pct(e.hi)}]</span><br>Fraudeurs estimés : <b>${fmt(e.F)}</b><br>Validations : ${fmt(e.V)}`;
+      tip.innerHTML = `<b>${s.nom}</b> · ${s.ligne}<br>Taux estimé : <b>${pct(e.tau)}</b> <span style="opacity:.7">[${pct(e.lo)} ; ${pct(e.hi)}]</span><br>Voyages frauduleux estimés : <b>${fmt(e.F / joursActifs().length)}</b> / jour<br>Validations : ${fmt(e.V / joursActifs().length)} / jour`;
       let x = ev.clientX - rr.left + 14, y = ev.clientY - rr.top + 14;
       if (x > rr.width - 250) x -= 270; if (y > rr.height - 110) y -= 120;
       tip.style.left = x + "px"; tip.style.top = y + "px"; tip.style.opacity = 1;
@@ -188,11 +205,12 @@ function update() {
   const net = agrege(stationsFiltrees(), J, H);
   document.getElementById("kTaux").textContent = pct(net.tau);
   document.getElementById("kTauxIC").textContent = `IC 90 % : ${pct(net.lo)} – ${pct(net.hi)}`;
-  document.getElementById("kVoy").textContent = fmt(net.N);
-  document.getElementById("kVal").textContent = `${fmt(net.V)} validations réelles`;
-  document.getElementById("kFr").textContent = fmt(net.F);
-  document.getElementById("kFrSub").textContent = `${fmt(net.F / J.length)} par jour`;
-  document.getElementById("kDH").textContent = fmt(net.F * 8) + " DH";
+  const nj = J.length;
+  document.getElementById("kVoy").textContent = fmt(net.N / nj);
+  document.getElementById("kVal").textContent = `dont ${fmt(net.V / nj)} validations réelles`;
+  document.getElementById("kFr").textContent = fmt(net.F / nj);
+  document.getElementById("kFrSub").textContent = `≈ ${fmt(net.F / nj / stationsFiltrees().length)} par station et par jour`;
+  document.getElementById("kDH").textContent = fmt((net.F / nj) * 8) + " DH";
   drawMap(); drawAlerts(J, H); drawStation(J, H, net); drawHoraire(J, H); drawHeat(J, H); drawTable(); drawPlan(); drawSens(J, H);
 }
 
@@ -210,9 +228,9 @@ function drawStation(J, H, net) {
   document.getElementById("sGauge").style.width = Math.min(100, Math.max(0, e.tau / 0.4) * 100) + "%";
   document.getElementById("sVraiMark").style.left = Math.min(100, Math.max(0, e.tauVrai / 0.4) * 100) + "%";
   document.getElementById("sVrai").textContent = `vrai simulé : ${pct(e.tauVrai)}`;
-  document.getElementById("sV").textContent = fmt(e.V);
-  document.getElementById("sN").textContent = fmt(e.N);
-  document.getElementById("sF").textContent = fmt(e.F);
+  document.getElementById("sV").textContent = fmt(e.V / J.length);
+  document.getElementById("sN").textContent = fmt(e.N / J.length);
+  document.getElementById("sF").textContent = fmt(e.F / J.length);
   const rang = s ? [...EST].sort((a, b) => b.F - a.F).findIndex((x) => x.s.code === s.code) + 1 : null;
   document.getElementById("sRang").textContent = s ? `${rang} / 150` : "–";
   const src = s ? [s] : stationsFiltrees();
@@ -258,7 +276,7 @@ function drawHeat(J, H) {
     grid: { left: 46, right: 16, top: 10, bottom: 64 },
     xAxis: { type: "category", data: H.map((h) => D.heures[h] + "h"), ...AX, splitArea: { show: false } },
     yAxis: { type: "category", data: LIGNES, ...AX, inverse: true },
-    visualMap: { min: 0.05, max: 0.35, calculable: true, orient: "horizontal", left: "center", bottom: 0, itemHeight: 160, itemWidth: 10,
+    visualMap: { min: 0, max: 2 * D.params.scenarios[state.scenario], calculable: true, orient: "horizontal", left: "center", bottom: 0, itemHeight: 160, itemWidth: 10,
       inRange: { color: ["#f3f8f9", "#ffd6d2", "#ff8a80", "#e0393e", "#8e0f14"] }, formatter: (v) => Math.round(v * 100) + " %", textStyle: { color: MUTED } },
     series: [{ type: "heatmap", data, itemStyle: { borderColor: "#fff", borderWidth: 2, borderRadius: 4 }, emphasis: { itemStyle: { borderColor: NAVY } } }],
   }, true);
@@ -272,7 +290,7 @@ function drawTable() {
   tb.innerHTML = rows.map((e, i) => `<tr data-code="${e.s.code}"><td>${i + 1}</td><td><b>${e.s.nom}</b></td>
     <td><span class="lb" style="background:${COUL[e.s.ligne]}">${e.s.ligne}</span></td>
     <td class="r"><b>${pct(e.tau)}</b></td><td class="r muted">${pct(e.lo, 0)} – ${pct(e.hi, 0)}</td>
-    <td class="r">${fmt(e.F)}</td><td style="width:70px"><div class="bar" style="width:${(e.F / maxF) * 100}%"></div></td></tr>`).join("");
+    <td class="r">${fmt(e.F / joursActifs().length)}</td><td style="width:70px"><div class="bar" style="width:${(e.F / maxF) * 100}%"></div></td></tr>`).join("");
   tb.querySelectorAll("tr").forEach((tr) => (tr.onclick = () => { state.sel = tr.dataset.code; update(); document.getElementById("reseau").scrollIntoView({ behavior: "smooth" }); }));
 }
 
@@ -290,7 +308,7 @@ function drawPlan() {
   const totC = covered.reduce((a, b) => a + b, 0), totR = random.reduce((a, b) => a + b, 0);
   charts.chartPlan.setOption({
     tooltip: { ...TT, trigger: "axis", formatter: (ps) => { const i = ps[0].dataIndex;
-      return `<b>${D.heures[i]}h–${D.heures[i] + 1}h</b><br>Équipes : ${picks[i].join(", ")}<br>Fraudeurs exposés : <b>${fmt(covered[i])}</b> (au hasard : ${fmt(random[i])})`; } },
+      return `<b>${D.heures[i]}h–${D.heures[i] + 1}h</b><br>Équipes : ${picks[i].join(", ")}<br>Voyages frauduleux exposés au contrôle : <b>${fmt(covered[i])}</b> (au hasard : ${fmt(random[i])})`; } },
     legend: { top: 0, textStyle: { color: MUTED } },
     grid: { left: 48, right: 12, top: 34, bottom: 28 },
     xAxis: { type: "category", data: D.heures.map((h) => h + "h"), ...AX },
@@ -301,7 +319,7 @@ function drawPlan() {
     ],
   }, true);
   const top = picks[D.heures.indexOf(18)] || picks[0];
-  document.getElementById("planNote").innerHTML = `Avec ${K} équipe(s) par créneau, le plan ciblé expose <b>${fmt(totC)}</b> fraudeurs par ${state.planJour === "semaine" ? "jour de semaine" : state.planJour}, soit <b>${(totC / totR).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} fois</b> plus qu'une affectation au hasard. À 18h : ${top.join(", ")}.`;
+  document.getElementById("planNote").innerHTML = `Avec ${K} équipe(s) par créneau, le plan ciblé place les équipes là où passent <b>${fmt(totC)}</b> voyages frauduleux par ${state.planJour === "semaine" ? "jour de semaine" : state.planJour}, soit <b>${(totC / totR).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} fois</b> plus qu'une affectation au hasard. À 18h : ${top.join(", ")}.`;
 }
 
 function drawSens(J, H) {
@@ -333,7 +351,7 @@ function drawAlerts(J, H) {
     let best = H[0], bf = -1;
     H.forEach((h) => { const f = agrege([e.s], J, [h]).F; if (f > bf) { bf = f; best = h; } });
     return `<div class="alert" data-code="${e.s.code}"><div class="a-top"><span class="a-rank">#${i + 1}</span><span class="lb" style="background:${COUL[e.s.ligne]}">${e.s.ligne}</span></div>
-      <div class="a-nom" title="${e.s.nom}">${e.s.nom}</div><div class="a-val"><b>${pct(e.tau)}</b> · ${fmt(e.F / J.length)} fraudeurs/j</div>
+      <div class="a-nom" title="${e.s.nom}">${e.s.nom}</div><div class="a-val"><b>${pct(e.tau)}</b> · ${fmt(e.F / J.length)} fraudes/j</div>
       <div class="a-val">pic : ${D.heures[best]}h–${D.heures[best] + 1}h</div></div>`;
   }).join("");
   el.querySelectorAll(".alert").forEach((a) => (a.onclick = () => { state.sel = a.dataset.code; update(); }));

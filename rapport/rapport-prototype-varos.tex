@@ -62,7 +62,7 @@ Louis AHOMIA · Habib MOUNIROU · Yassir JBILI · Bilal HAKMAOUI · Fatima-Ezzah
 \end{encadre}
 
 \begin{alerte}
-\textbf{Ce qui est réel, ce qui est simulé.} Les validations (volumes, titres, correspondances, événements suspects) sont \textbf{réelles}. Les pesées des rames, la répartition horaire des validations et la fraude sont \textbf{simulées}. Les taux de fraude affichés illustrent la méthode ; ils ne décrivent pas la fraude réelle du réseau.
+\textbf{Ce qui est réel, ce qui est simulé.} Les validations (volumes, titres, correspondances, événements suspects) sont \textbf{réelles}. Les pesées des rames, la répartition horaire des validations et la fraude sont \textbf{simulées}, selon trois scénarios calés sur des taux publiés pour d'autres réseaux (5, 10 et 16\,\%). Les taux de fraude affichés illustrent la méthode ; ils ne décrivent pas la fraude réelle du réseau.
 \end{alerte}
 
 \newpage
@@ -76,7 +76,7 @@ La demande était de construire un \textbf{prototype de tableau de bord} qui est
 \textbf{Livrable} & \textbf{Contenu} \\
 \midrule
 Données nettoyées & \texttt{data/processed/} : référentiel des 150 stations (avec position sur la carte), validations par station et par jour, par famille de titre, événements billettiques suspects. \\
-Données simulées & \texttt{data/simulated/} : 21\,600 créneaux station × jour × heure avec validations, masse mesurée, passages de rames et taux de fraude « vrai ». \\
+Données simulées & \texttt{data/simulated/} : pour chacun des 3 scénarios, 21\,600 créneaux station × jour × heure avec validations, masse mesurée, passages de rames et taux de fraude « vrai ». \\
 Scripts & Quatre scripts Python numérotés, reproductibles (graine fixe), plus l'outil de détection des stations sur la carte. \\
 Tableau de bord & Site web statique (\texttt{docs/}) publié par GitHub Pages. \\
 Ce document & Démarche complète, choix techniques, résultats et limites. \\
@@ -152,7 +152,7 @@ Le rapport ne contient ni pesées de rames ni horodatage à l'heure. Pour concev
 Pour chaque station $s$, jour $d$ et créneau horaire $h$ (de 5\,h à 23\,h) :
 \begin{enumerate}
 \item \textbf{Validations horaires.} Les validations réelles du jour sont réparties par heure selon un profil type (pointes à 7--9\,h et 17--19\,h en semaine ; profil plus plat le samedi ; plus tardif le dimanche), avec un aléa.
-\item \textbf{Taux de fraude « vrai ».} $\tau_{s,h} = \tau_s + \delta_h$, où $\tau_s$ dépend de la ligne (busway plus exposé), de l'éloignement du centre, du statut de terminus, d'un effet propre à la station, et de dix « points noirs » tirés au hasard ; $\delta_h$ ajoute 2,5 points aux heures de pointe, 5 points en soirée (après 20\,h) et 2 points le week-end.
+\item \textbf{Taux de fraude « vrai ».} $\tau_{s,h} = k \times r_s \times m_h$. Le \emph{risque relatif} $r_s$ (moyenne proche de 1) dépend de la ligne (busway plus exposé, car ses quais sont ouverts), de l'éloignement du centre, du statut de terminus, d'un effet propre à la station, et de dix « points noirs » tirés au hasard. Le multiplicateur horaire $m_h$ vaut 1,15 aux heures de pointe, 1,35 en soirée (après 20\,h), 1,2 avant 6\,h, et 1,1 le week-end. Le facteur $k$ est ajusté pour que le taux moyen du réseau corresponde au scénario choisi (section~\ref{sec:calage}).
 \item \textbf{Voyageurs réellement montés.} $N = V / (1-\tau-e)$, avec $e = 3\,\%$ de voyageurs légitimes sans validation (agents, ayants droit).
 \item \textbf{Masse mesurée.} $M$ = somme des poids individuels (moyenne 70\,kg, écart-type 13\,kg) + erreur des capteurs (90\,kg par passage de rame) + erreur du modèle de flux montées/descentes (5\,\%).
 \end{enumerate}
@@ -176,7 +176,25 @@ Graine aléatoire & 2026 \\
 \caption{Paramètres de la simulation (\texttt{data/simulated/parametres\_simulation.json}).}
 \end{table}
 
-Le taux de fraude « vrai » qui en résulte vaut 17,4\,\% sur l'ensemble du réseau.
+\subsection{Calage des taux sur des sources publiques}\label{sec:calage}
+Aucun taux de fraude n'est publié pour le tramway ou le busway de Casablanca. En 2023, Casa Transports a lancé deux études pour le mesurer sur T1 et T2, mais leurs résultats n'ont pas été rendus publics \cite{medias24}. RATP Dev ne nous a pas transmis de chiffre. Nous avons donc calé la simulation sur des taux publiés pour d'autres réseaux, en retenant \textbf{trois scénarios}, que l'on choisit dans le tableau de bord :
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{lccX}
+\toprule
+\textbf{Scénario} & \textbf{Taux réseau} & \textbf{Voyages non payés / jour} & \textbf{Repère public} \\
+\midrule
+Bas & 5\,\% & $\approx$ 34\,000 & Métro et RER RATP : environ 5\,\% (4,8\,\% en 2023) \cite{gart} \\
+\textbf{Central} & \textbf{10\,\%} & \textbf{$\approx$ 74\,000} & Île-de-France Mobilités : 8\,\% de fraudeurs en moyenne, tous modes \cite{idfm,gart} ; bus RATP 2018--2019 : 10,7 à 11\,\% \cite{gart} \\
+Haut & 16\,\% & $\approx$ 126\,000 & Tramway RATP en 2023 : 16\,\% de fraude « dure », plus 9,7\,\% de défaut de validation \cite{gart,idfm} \\
+\bottomrule
+\end{tabularx}
+\caption{Scénarios de fraude simulée. Le nombre de voyages non payés découle mécaniquement du taux et des $\approx 635\,000$ validations réelles par jour.}
+\end{table}
+
+\textbf{Pourquoi des dizaines de milliers de voyages par jour ?} C'est la conséquence directe du volume du réseau, pas d'un taux exagéré. Avec environ 635\,000 validations par jour, même 5\,\% de fraude représentent environ 34\,000 voyages non payés par jour, soit 226 en moyenne par station (médiane 142). Deux précisions : il s'agit de \emph{voyages} sans validation et non de personnes distinctes, car un fraudeur régulier fait souvent deux trajets par jour ; et la \emph{fraude dure} (aucun titre) n'est pas distinguée ici du simple oubli de validation par un abonné.
+
+Dans le scénario central, le taux vrai par station va de 4,6\,\% à 24,2\,\% : 9 à 10\,\% sur les lignes de tramway, 12,5\,\% sur BW1 et 15\,\% sur BW2.
 
 \section{Étape 4 : estimer la fraude comme le fera VAROS}
 
@@ -190,12 +208,13 @@ Le tableau de bord n'utilise que ce que VAROS aura en conditions réelles : les 
 La variance de $\hat N$ additionne trois sources indépendantes, créneau par créneau : poids individuels ($13^2\,\hat N$), capteurs ($90^2 \times$ passages) et modèle de flux ($(0{,}05\,M)^2$). On y ajoute l'incertitude de calibrage du poids moyen ($\pm 1{,}5$\,kg), qui est systématique : elle ne diminue pas quand on agrège. L'intervalle est $\hat\tau \pm 1{,}645\,\sigma_{\hat\tau}$.
 
 \subsection{Validation sur la simulation}
-Comme la simulation connaît la fraude « vraie », on peut mesurer la qualité de l'estimateur avec le bon poids moyen (70\,kg) :
+Comme la simulation connaît la fraude « vraie », on peut mesurer la qualité de l'estimateur avec le bon poids moyen (70\,kg). Dans le scénario central :
 \begin{itemize}
-\item écart moyen entre taux estimé et taux vrai par station : \textbf{0,4 point} (au plus 3,5 points) ;
+\item écart moyen entre taux estimé et taux vrai par station : \textbf{0,4 point} (au plus 1,7 point) ;
 \item corrélation entre taux estimés et vrais : \textbf{0,99} ;
-\item \textbf{8 des 10} stations au plus fort taux estimé figurent parmi les 10 plus fortes en réalité.
+\item \textbf{9 des 10} stations au plus fort taux estimé figurent parmi les 10 plus fortes en réalité.
 \end{itemize}
+Les résultats sont proches dans les deux autres scénarios (écart moyen de 0,5 et 0,4 point).
 
 \subsection{Le paramètre critique : le poids moyen}
 \begin{table}[H]\centering\small
@@ -203,12 +222,12 @@ Comme la simulation connaît la fraude « vraie », on peut mesurer la qualité 
 \toprule
 Poids moyen supposé & 60 kg & 65 kg & \textbf{70 kg} & 75 kg & 80 kg \\
 \midrule
-Taux estimé (réseau) & 28,7 \% & 23,1 \% & \textbf{17,4 \%} & 11,7 \% & 6,0 \% \\
+Taux estimé (réseau) & 22,6 \% & 16,4 \% & \textbf{10,2 \%} & 4,0 \% & $-2{,}2$ \% \\
 \bottomrule
 \end{tabular}
-\caption{Sensibilité du taux estimé au poids moyen supposé (vrai simulé : 17,4 \%).}
+\caption{Sensibilité du taux estimé au poids moyen supposé (scénario central, vrai simulé : 10,1 \%).}
 \end{table}
-Une erreur de 5\,kg sur le poids moyen déplace le taux d'environ 6 points, comme l'avait montré le rapport VAROS. Le calibrage par comptages manuels reste donc la priorité. En revanche, le \emph{classement} des stations est peu sensible à cette erreur, car elle les décale toutes dans le même sens : le ciblage des contrôles reste fiable même avec un poids moyen imparfait.
+Une erreur de 5\,kg sur le poids moyen déplace le taux d'environ 6 points, comme l'avait montré le rapport VAROS. Ces 6 points représentent ici plus de la moitié du taux à mesurer, et un poids surestimé peut même donner un taux négatif, ce qui est un signal d'alerte utile pour le calibrage. Le calibrage par comptages manuels reste donc la priorité. En revanche, le \emph{classement} des stations est peu sensible à cette erreur, car elle les décale toutes dans le même sens : le ciblage des contrôles reste fiable même avec un poids moyen imparfait.
 
 \section{Le tableau de bord}
 
@@ -224,14 +243,15 @@ La mise en page a été reprise et recolorée avec la charte du rapport : bleu n
 
 \subsection{Fonctionnalités}
 \begin{itemize}
-\item \textbf{Indicateurs} : taux de fraude estimé avec son intervalle, voyageurs estimés, fraudeurs estimés, manque à gagner (borne haute au tarif du ticket unitaire de 8\,DH).
-\item \textbf{Carte des zones à risque} : la carte officielle avec une bulle rouge par station. La taille indique le nombre de fraudeurs estimés, la couleur le taux. Les stations au-dessus d'un seuil réglable pulsent. Zoom à la molette, déplacement à la souris, infobulle au survol, détail au clic.
-\item \textbf{Alertes prioritaires} : les cinq stations aux plus nombreux fraudeurs, avec leur créneau le plus critique.
+\item \textbf{Scénario} : bas (5\,\%), central (10\,\%) ou haut (16\,\%). L'échelle de couleur et le seuil d'alerte s'adaptent au scénario.
+\item \textbf{Indicateurs par jour} : taux de fraude estimé avec son intervalle, voyageurs estimés, voyages frauduleux estimés, manque à gagner (borne haute au tarif du ticket unitaire de 8\,DH).
+\item \textbf{Carte des zones à risque} : la carte officielle avec une bulle rouge par station. La taille indique le nombre de voyages frauduleux estimés, la couleur le taux. Les stations au-dessus d'un seuil réglable pulsent. Zoom à la molette, déplacement à la souris, infobulle au survol, détail au clic.
+\item \textbf{Alertes prioritaires} : les cinq stations aux plus nombreux voyages frauduleux, avec leur créneau le plus critique.
 \item \textbf{Fiche station} : taux estimé, intervalle, repère du taux « vrai » simulé, rang de risque, répartition réelle des titres validés, part des correspondances, événements billettiques suspects.
 \item \textbf{Filtres} : ligne, jour ou type de jour, plage horaire. Tout se recalcule instantanément.
 \item \textbf{Profil horaire} (voyageurs estimés, validations, taux) et \textbf{carte de chaleur} ligne × heure.
-\item \textbf{Classement} des 15 stations les plus à risque, par fraudeurs ou par taux.
-\item \textbf{Plan de contrôle} : pour $k$ équipes par créneau, on affecte chaque heure les équipes aux $k$ stations où l'on attend le plus de fraudeurs. Avec 4 équipes en semaine, le plan expose environ 4 fois plus de fraudeurs qu'une affectation au hasard.
+\item \textbf{Classement} des 15 stations les plus à risque, par voyages frauduleux par jour ou par taux.
+\item \textbf{Plan de contrôle} : pour $k$ équipes par créneau, on affecte chaque heure les équipes aux $k$ stations où l'on attend le plus de voyages frauduleux. Avec 4 équipes en semaine (scénario central), les équipes sont placées là où passent environ 4,7 fois plus de voyages frauduleux qu'avec une affectation au hasard.
 \item \textbf{Calibrage} : un curseur fait varier le poids moyen de 60 à 80\,kg ; toutes les vues se mettent à jour et la courbe de sensibilité montre l'écart au taux « vrai ».
 \end{itemize}
 
@@ -269,11 +289,17 @@ Pour tout régénérer : installer les dépendances (\texttt{pip install -r requ
 
 \section{Limites et suites}
 \begin{itemize}
-\item \textbf{La fraude est simulée.} Le prototype démontre la méthode et l'interface, pas le niveau réel de fraude.
+\item \textbf{La fraude est simulée.} Le prototype démontre la méthode et l'interface, pas le niveau réel de fraude. Les taux sont calés sur des réseaux français, dont le contexte (contrôle, tarifs, comportements) diffère de celui de Casablanca. Les résultats des études de Casa Transports (2023) seraient le meilleur repère : il faudra les demander à RATP Dev.
 \item \textbf{Pas d'horodatage réel.} Les validations reçues sont journalières : la répartition horaire est un profil type. Il faut obtenir les validations horodatées par rame.
 \item \textbf{Occupation et montées.} La pesée donne la charge à bord ; passer aux montées demande un modèle de flux (matrice origine-destination) ou des comptages aux portes. La simulation résume cette étape par une erreur de 5\,\%.
 \item \textbf{Grilles de fréquences} : T3, T4 et BW2 reprennent provisoirement les grilles de T2 et BW1.
 \item \textbf{Calibrage} : le poids moyen de 70\,kg, l'erreur des capteurs et la part de voyageurs dispensés sont des hypothèses à valider avec RATP Dev et par des comptages manuels sur une ligne pilote (idéalement T1).
 \end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{gart} GART, \emph{Plan de lutte contre la fraude dans les transports franciliens}, février 2025. \url{https://www.gart.org/wp-content/uploads/2025/02/20250213-Plan-de-lutte-contre-la-fraude-dans-les-transports-franciliens.pdf}
+\bibitem{idfm} Île-de-France Mobilités, \emph{3 (bonnes) raisons de ne plus frauder dans les transports}. \url{https://www.iledefrance-mobilites.fr/actualites/lutte-fraude-transports-ile-de-france}
+\bibitem{medias24} Médias24, \emph{Casa Transports lance deux études pour évaluer le taux de fraude dans les bus et le tramway}, 11 mars 2023. \url{https://medias24.com/2023/03/11/casa-transports-lance-deux-etudes-pour-evaluer-le-taux-de-fraude-dans-les-bus-et-le-tramway/}
+\end{thebibliography}
 
 \end{document}
